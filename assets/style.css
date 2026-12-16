@@ -68,6 +68,7 @@ strong { font-weight: 600; }
 .main-content { min-width: 0; padding-bottom:35px; }
 .about h2 { margin-bottom: 17px; }
 .about p { margin-bottom: 15px; font-size: 18px; line-height: 1.7; }
+.about p, .news p { text-wrap: pretty; }
 .about strong { color:var(--accent); }
 
 /* News and section headings */
