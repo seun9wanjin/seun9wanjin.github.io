@@ -43,7 +43,7 @@ def publication(p):
     resources = p['links']
     paper_url = resources.get('doi') or resources.get('paper')
     links = [link(paper_url, 'Paper')] if paper_url else []
-    for key, label in [('code', 'Code'), ('project', 'Project')]:
+    for key, label in [('code', 'Code'), ('poster', 'Poster'), ('project', 'Project')]:
         if resources.get(key):
             links.append(link(resources[key], label))
     note = p.get('note', '')
@@ -129,15 +129,17 @@ html = '''<!doctype html>
   <h2 id="about-heading">About Me</h2>
   <p>I am a postdoctoral researcher and Jang Young Sil Fellow (Excellence Track) at <a href="https://www.kaist.ac.kr/en/">KAIST</a>, working with <a href="https://ic.kaist.ac.kr/">Uichin Lee</a> in the <a href="https://ic.kaist.ac.kr/">Interactive Computing Lab</a>.</p>
   <p>My goal is to advance human–computer interaction and build <strong>human-centered AI that understands people and that people can understand</strong>. I combine multimodal learning, models of human behavior, and human-centered evaluation to study AI across mental health, everyday behavior, and online social interaction.</p>
-  <p>My current interests follow two connected directions. <strong>(1) Longitudinal personalization:</strong> I study how personal AI can learn from everyday records, maintain and update memory, and adapt as people change.</p>
-  <p><strong>(2) User simulation for agent evaluation and learning:</strong> I am interested in user digital twins and behavior-grounded simulation for evaluating and training personal agents. This includes reinforcement-learning environments informed by longitudinal user data, as well as representations that users can inspect and revise.</p>
+  <p>My current research focuses on two complementary directions.</p>
+  <p><strong>(1) Longitudinal personalization.</strong> I develop AI agents that learn from longitudinal behavioral data, maintain and revise personal memory, and adapt to changes in individuals over time. My recent work explores dynamic context modeling and agent harness optimization for personalized health monitoring.</p>
+  <p><strong>(2) User simulation and agent evaluation.</strong> I develop user digital twins grounded in real-world behavioral and sensing data to evaluate and train AI agents. I am particularly interested in simulation fidelity, long-term agent behavior, and the safety of personalized interactions.</p>
   <p>I received my Ph.D. in Artificial Intelligence from Hanyang University, advised by <a href="https://hcc.hanyang.ac.kr/">Kyungsik Han</a>. From August 2019 to February 2020, I was a visiting scholar in the <a href="https://pike.psu.edu/">PIKE Lab</a> at Pennsylvania State University, working with <a href="https://pike.psu.edu/dongwon/">Dongwon Lee</a>.</p>
 </section>
 
 <section class="news" aria-labelledby="news-heading"><h2 id="news-heading">Recent News</h2><ul>
-  <li><time datetime="2026">2026</time><p>Our paper on <a href="https://ic.kaist.ac.kr/publications/papers/jin2026dynamic.pdf">longitudinal mental health monitoring</a> was accepted to ''' + venue_label('NeurIPS', 2026) + '''. I will present it in Sydney in December.</p></li>
-  <li><time datetime="2026-10">Oct 2026</time><p><a href="https://ic.kaist.ac.kr/publications/papers/yoo2026sonju.pdf">Sonju</a> received the <a class="news-award" href="https://www.ubicomp.org/ubicomp-iswc-2026/awards-all/">People’s Choice Student Challenge Award</a> at ''' + venue_label('UbiComp/ISWC', 2026) + '''. I co-advised the project with Uichin Lee.</p></li>
-  <li><time datetime="2026">2026</time><p>Selected for the <strong>NRF Basic Research Program B (Inclusive Track)</strong> as Principal Investigator.</p></li>
+  <li><time datetime="2026-12">Dec 2026</time><p>My <strong>Jang Young Sil Fellowship (Excellence Track)</strong> was renewed for a second year through 2027.</p></li>
+  <li><time datetime="2026-12">Dec 2026</time><p>I presented ''' + link(by_id['dycon']['links']['paper'], 'DyCon') + ''', our work on longitudinal mental health monitoring, at <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/151758">''' + venue_label('NeurIPS', 2026) + '''</a> in Sydney, Australia.</p></li>
+  <li><time datetime="2026-10">Oct 2026</time><p><a href="https://ic.kaist.ac.kr/publications/papers/yoo2026sonju.pdf">Sonju</a> received the <a class="news-award" href="https://www.ubicomp.org/ubicomp-iswc-2026/awards-all/">People’s Choice Student Challenge Award</a> at ''' + venue_label('UbiComp/ISWC', 2026) + '''.</p></li>
+  <li><time datetime="2026-09">Sep 2026</time><p>Selected for the <strong>NRF Basic Research Program B (Inclusive Track)</strong> as Principal Investigator.</p></li>
   <li><time datetime="2026-04">Apr 2026</time><p>Joined KAIST as a <strong>Jang Young Sil Fellow (Excellence Track)</strong>.</p></li>
 </ul></section>
 
@@ -174,7 +176,7 @@ html = '''<!doctype html>
 </section>
 </div>
 </main>
-<footer class="site-footer wrap"><p>© 2026 Seungwan Jin</p><p>Updated November 2026 <span aria-hidden="true">·</span> <a href="https://github.com/seun9wanjin/seun9wanjin.github.io">Source</a></p></footer>
+<footer class="site-footer wrap"><p>© 2026 Seungwan Jin</p><p>Updated December 2026 <span aria-hidden="true">·</span> <a href="https://github.com/seun9wanjin/seun9wanjin.github.io">Source</a></p></footer>
 </body>
 </html>
 '''

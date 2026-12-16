@@ -46,13 +46,14 @@
       "year": 2026,
       "venue": "NeurIPS",
       "type": "conference",
-      "status": "accepted",
+      "status": "published",
       "role": "first",
       "selected": true,
       "area": "Longitudinal personalization",
       "links": {
         "paper": "https://ic.kaist.ac.kr/publications/papers/jin2026dynamic.pdf",
-        "code": "https://github.com/seun9wanjin/DyCon"
+        "code": "https://github.com/seun9wanjin/DyCon",
+        "poster": "assets/docs/DyCon-NeurIPS-2026-Poster.pdf"
       },
       "summary": "Personalizes mental health prediction by evolving a natural-language context for each user, addressing differences across people and behavioral changes over time without updating model parameters."
     },
@@ -632,7 +633,7 @@
     {
       "name": "Jang Young Sil Fellow (Excellence Track)",
       "institution": "KAIST",
-      "years": "2026"
+      "years": "2026–2027"
     },
     {
       "name": "Ph.D. Fellowship",
@@ -681,7 +682,7 @@
       "title": "Development of a Multi-Agent-based Longitudinal Personalization Framework for User Mental Health Monitoring",
       "role": "Principal Investigator",
       "funder": "Ministry of Science and ICT (MSIT) and KAIST",
-      "dates": "Apr 2026 – Dec 2026",
+      "dates": "Apr 2026 – Dec 31, 2027",
       "funding": "KRW 80 million annual research budget"
     },
     {
