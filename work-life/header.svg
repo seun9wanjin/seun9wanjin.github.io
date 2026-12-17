@@ -134,7 +134,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <text x="31" y="166" font-size="17" fill="#7290a9">├──<tspan x="67" fill="#ffda64">personal-sensing</tspan></text>
 <text x="31" y="187.5" font-size="17" fill="#7290a9">├──<tspan x="67" fill="#59d8ff">user-representation</tspan></text>
 <text x="31" y="209" font-size="17" fill="#7290a9">├──<tspan x="67" fill="#65e8a9">longitudinal-personalization</tspan></text>
-<text x="31" y="230.5" font-size="17" fill="#7290a9">├──<tspan x="67" fill="#c2a3ff">AI4Science</tspan></text>
+<text x="31" y="230.5" font-size="17" fill="#7290a9">├──<tspan x="67" fill="#c2a3ff">ai-for-science</tspan></text>
 <text x="31" y="252" font-size="17" fill="#7290a9">└──<tspan x="67" fill="#ff987c">web-and-tools</tspan></text>
 <g transform="translate(483 136) scale(.765) translate(-654 -154)">
 <g transform="translate(654 229.75) scale(1.0383 0.9850)">

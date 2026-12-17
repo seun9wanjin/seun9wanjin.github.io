@@ -46,7 +46,7 @@ class Banner(unittest.TestCase):
     def test_rounded_topic_shares_preserve_leaf_total_and_timing(self):
         self.assertEqual([name for name, _ in TOPICS], [
             "personal-sensing", "user-representation", "longitudinal-personalization",
-            "AI4Science", "web-and-tools"])
+            "ai-for-science", "web-and-tools"])
         self.assertEqual([shades[1] for _, shades in TOPICS],
                          ["#ffda64", "#59d8ff", "#65e8a9", "#c2a3ff", "#ff987c"])
         shares = (10, 10, 40, 15, 25)
