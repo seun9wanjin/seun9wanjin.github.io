@@ -1,6 +1,9 @@
 name: Refresh work-life calendar
 
 on:
+  push:
+    branches: [main]
+    paths: ['work-life/life.json']
   repository_dispatch:
     types: [refresh-work-life]
   workflow_dispatch:
@@ -25,15 +28,15 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
       - name: Read public contribution counts
         run: python3 -B scripts/work_life.py
-      - name: Commit only changed counts or a new calendar day
+      - name: Update the public calendar and profile banner
         shell: bash
         run: |
-          git add -- work-life/activity.json
-          if git diff --cached --quiet -- work-life/activity.json; then
+          git add -- work-life/activity.json work-life/header.svg
+          if git diff --cached --quiet -- work-life/activity.json work-life/header.svg; then
             echo "No calendar changes."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Refresh work-life calendar" -- work-life/activity.json
+          git commit -m "Refresh work-life calendar" -- work-life/activity.json work-life/header.svg
           git push origin HEAD:"$GITHUB_REF"

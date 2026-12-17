@@ -6,6 +6,8 @@ from html import unescape
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from work_life_banner import render
+
 USER = "seun9wanjin"
 START = date(2026, 1, 1)
 OUTPUT = Path(__file__).resolve().parents[1] / "work-life" / "activity.json"
@@ -61,11 +63,19 @@ def activity(through: date) -> dict:
 def main():
     data = activity(datetime.now(timezone.utc).date())
     encoded = json.dumps(data, separators=(",", ":")) + "\n"
-    if OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == encoded:
-        print("Calendar unchanged.")
-        return
-    OUTPUT.write_text(encoded, encoding="utf-8")
-    print(f"Published feed prepared through {data['through']} with {data['total']} contributions.")
+    pose = OUTPUT.with_name("life.json")
+    if pose.is_symlink() or pose.stat().st_size > 64:
+        raise ValueError("Expected a small pose preset")
+    style = json.loads(pose.read_text(encoding="utf-8"))
+    if not isinstance(style, dict):
+        raise ValueError("Expected an object with one pose")
+    banner = render(data["total"], style)
+    for path, text in ((OUTPUT, encoded), (OUTPUT.with_name("header.svg"), banner)):
+        if path.is_symlink():
+            raise ValueError("Unexpected output location")
+        if not path.is_file() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8")
+            print(f"Updated {path.name} through {data['through']} with {data['total']} contributions.")
 
 
 if __name__ == "__main__":
