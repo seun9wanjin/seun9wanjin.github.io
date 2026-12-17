@@ -5,6 +5,12 @@ from random import Random
 USER = "seun9wanjin"
 START_YEAR = 2026
 GREENS = ("#aff4b0", "#63df86", "#2fbd68", "#16814b")
+TOPICS = (
+    ("personal-sensing", ("#afffd5", "#65e8a9", "#31bd80", "#138157")),
+    ("personal-ai", ("#a6f2ff", "#59d8ff", "#2aabed", "#1476b7")),
+    ("ai-for-research", ("#e4d3ff", "#c2a3ff", "#9b75ef", "#7251bd")),
+    ("web-and-tools", ("#dce5f1", "#afc0d4", "#879ab3", "#627590")),
+)
 GROW_SECONDS = 3
 HOLD_SECONDS = 3
 GROWTH_STAGES = 25
@@ -63,7 +69,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
   50% {transform:scaleX(1); opacity:1}
 }
 @keyframes twinkle {0%,65%,100% {opacity:1} 80% {opacity:0.28}}
-@keyframes shimmer {0%,66%,100% {opacity:1} 82% {opacity:0.82;fill:#b3ffaf}}
+@keyframes shimmer {0%,66%,100% {opacity:1} 82% {opacity:0.72}}
 @media (prefers-reduced-motion: no-preference) {
   .frame {animation:flipbook var(--cycle) steps(1,end) infinite}
   .f1 {animation-delay:calc(var(--cycle) * -0.875)}
@@ -447,7 +453,37 @@ def canopy(colors=GREENS):
     return sorted(slots, key=lambda pt: slots[pt][0]), slots
 
 
-def render(count: int, style=None) -> str:
+CENTERS = tuple(((spans[0][0]+spans[0][1])/2, top+(len(spans)-1)/2)
+                for top, spans in (CROWNS[i] for i in (4,5,1,0,3,2,6)))
+
+
+def branch_order(item):
+    """Keep colors together along branches, independent of the growth timeline."""
+    x, y, _, width, height = item
+    x, y = (x + width/2 - 3)/7.15, (y + height/2 - 3)/7.15
+    i = min(range(len(CENTERS)), key=lambda j:
+            (x-CENTERS[j][0])**2 + (y-CENTERS[j][1])**2)
+    left, right = CENTERS[max(0,i-1)], CENTERS[min(len(CENTERS)-1,i+1)]
+    return i, x*(right[0]-left[0]) + y*(right[1]-left[1]), x, y
+
+
+def tint(buds, shares):
+    """Allocate every leaf once using only coarsely rounded aggregate shares."""
+    if (not isinstance(shares, (list, tuple)) or len(shares) != len(TOPICS)
+            or any(type(n) is not int or n < 0 or n % 5 for n in shares) or sum(shares) != 100):
+        raise ValueError("Expected four nonnegative shares in steps of five")
+    leaves = sorted((leaf for stage in buds for leaf in stage), key=branch_order)
+    units = [divmod(len(leaves)*s, 100) for s in shares]
+    counts = [n for n, _ in units]
+    priority = sorted(range(len(TOPICS)), key=lambda i: -units[i][1])
+    for i in priority[:len(leaves)-sum(counts)]:
+        counts[i] += 1
+    palettes = (TOPICS[i][1] for i in (3,0,1,2) for _ in range(counts[i]))
+    for leaf, palette in zip(leaves, palettes):
+        leaf[2] = palette[GREENS.index(leaf[2])]
+
+
+def render(count: int, style=None, shares=None) -> str:
     """Render a deterministic, self-contained SVG. Nothing is fetched by the SVG."""
     if not isinstance(count, int) or count < 0:
         raise ValueError("Expected a nonnegative contribution count")
@@ -467,7 +503,7 @@ def render(count: int, style=None) -> str:
     width_scale = min(1.24, 0.56 + 0.44 * sqrt(count / 198))
     chunks = [f"""<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="276" viewBox="0 0 860 276" role="img" aria-labelledby="t d">
 <title id="t">Seungwan Jin · Digital Self</title>
-<desc id="d">{count:,} GitHub contributions since {START_YEAR}. Green pixels represent the cumulative total in units of {unit}.</desc>
+<desc id="d">{count:,} GitHub contributions since {START_YEAR}. Each leaf represents up to {unit}. Colors estimate the project mix from commit activity.</desc>
 <style>{BANNER_CSS}{growth_css()}</style>
 <rect width="860" height="276" fill="#0d1117" rx="12"/>
 <circle cx="23" cy="18" r="5.25" fill="#ff6b64"/>
@@ -479,13 +515,11 @@ def render(count: int, style=None) -> str:
 <g font-size="17" fill="#d3deea">
 <text x="29" y="69"><tspan fill="#4ce19d">❯</tspan><tspan x="52">whoami</tspan></text>
 <text x="29" y="111" font-weight="bold" font-size="41" fill="#f6f8fa" letter-spacing="-1.5">Seungwan Jin</text>
-<text x="29" y="146"><tspan fill="#4ce19d">❯</tspan><tspan x="52">tree</tspan><tspan x="103" fill="#8abbfa">research/</tspan></text>
+<text x="29" y="146"><tspan fill="#4ce19d">❯</tspan><tspan x="52">tree</tspan><tspan x="103" fill="#ebf2fa">digital-self/</tspan></text>
 </g>"""]
-    fields = ("digital-self", "personal-sensing", "longitudinal-modeling", "human-ai-interaction")
-    for i, field in enumerate(fields):
-        branch = "└──" if i == len(fields) - 1 else "├──"
-        color = "#7ee39e" if field == "digital-self" else "#b6ceea"
-        chunks.append(f'<text x="31" y="{173+i*26}" font-size="18" fill="#7290a9">{branch}<tspan x="72" fill="{color}">{field}</tspan></text>')
+    for i, (field, palette) in enumerate(TOPICS):
+        branch = "└──" if i == len(TOPICS) - 1 else "├──"
+        chunks.append(f'<text x="31" y="{173+i*26}" font-size="18" fill="#7290a9">{branch}<tspan x="72" fill="{palette[1]}">{field}</tspan></text>')
 
     def pixel(x, y, color, width=6.05, height=None, leaf=False):
         height = width if height is None else height
@@ -529,8 +563,10 @@ def render(count: int, style=None) -> str:
             first = 10 - min(3, max(0, y // 5))
             progress = (k * len(slots) + (rank if k == base else i)) / pixels
             stage = first + int((GROWTH_STAGES - first) * progress)
-            buds[stage].append((x*step + 6.6*col/cols, y*step + 6.6*row/rows,
-                                color, 6.05/cols, 6.05/rows))
+            buds[stage].append([x*step + 6.6*col/cols, y*step + 6.6*row/rows,
+                                color, 6.05/cols, 6.05/rows])
+    if shares is not None:
+        tint(buds, shares)
     for stage, leaves in enumerate(buds):
         if leaves:
             chunks.append(f'<g class="age{stage}">')

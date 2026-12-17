@@ -93,7 +93,10 @@ def main():
     style = json.loads(pose.read_text(encoding="utf-8"), object_pairs_hook=preset_fields)
     if not isinstance(style, dict):
         raise ValueError("Expected an object with one pose")
-    banner = render(data["total"], style)
+    topics = OUTPUT.with_name("topics.json")
+    if topics.is_symlink() or topics.stat().st_size > 32:
+        raise ValueError("Expected a small topic mix")
+    banner = render(data["total"], style, json.loads(topics.read_text(encoding="ascii")))
     files = {OUTPUT.with_name("header.svg"): banner}
     if not pose_only:
         files[OUTPUT] = json.dumps(data, separators=(",", ":")) + "\n"
