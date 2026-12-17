@@ -5,28 +5,32 @@ from random import Random
 USER = "seun9wanjin"
 START_YEAR = 2026
 GREENS = ("#aff4b0", "#63df86", "#2fbd68", "#16814b")
-LOOP_SECONDS = 12
-GROWTH_STAGES = 25  # One percent of a cycle per stage, then hold the finished tree.
+GROW_SECONDS = 3
+HOLD_SECONDS = 3
+GROWTH_STAGES = 25
 
 
 def growth_css():
     """One clock for the whole tree so later buds never linger after a reset."""
     # Enter during the hold so a visitor sees the full tree on first paint.
-    timing = f"{LOOP_SECONDS}s {-LOOP_SECONDS * .75:g}s infinite"
+    period = GROW_SECONDS + HOLD_SECONDS
+    timing = f"{period}s -{GROW_SECONDS}s infinite"
+    grown = 100 * GROW_SECONDS / period
+    step = grown / GROWTH_STAGES
     keys, rules = [], []
     for stage in range(GROWTH_STAGES):
-        keys.append(f"@keyframes bud{stage} {{0%,{stage}.1% {{opacity:0}} {stage+1}%,100% {{opacity:1}}}}")
+        begin, end = (stage + .1) * step, (stage + 1) * step
+        keys.append(f"@keyframes bud{stage} {{0%,{begin:g}% {{opacity:0}} {end:g}%,100% {{opacity:1}}}}")
         rules.append(f"  .age{stage} {{animation:bud{stage} {timing} linear}}")
     # The animated group has its own origin at the root. The pot stays still.
-    return "\n".join(keys) + """
-@keyframes grow {
-  0% {opacity:0;transform:scale(.56)}
-  2% {opacity:1}
-  25%,97% {opacity:1;transform:scale(1)}
-  100% {opacity:0;transform:scale(1)}
-}
-@media (prefers-reduced-motion: no-preference) {
-""" + f"  .tree {{animation:grow {timing} ease-out}}\n" + "\n".join(rules) + "\n}\n"
+    keys.append(f"""@keyframes grow {{
+  0% {{opacity:0;transform:scale(.56)}}
+  4% {{opacity:1}}
+  {grown:g}%,97% {{opacity:1;transform:scale(1)}}
+  100% {{opacity:0;transform:scale(1)}}
+}}""")
+    rules.append(f"  .tree {{animation:grow {timing} ease-out}}")
+    return "\n".join([*keys, "@media (prefers-reduced-motion: no-preference) {", *rules, "}", ""])
 
 # The SVG stays fully drawn even when an image viewer ignores CSS animation.
 BANNER_CSS = """

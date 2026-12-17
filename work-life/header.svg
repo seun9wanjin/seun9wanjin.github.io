@@ -56,64 +56,64 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 }
 /* A picture source explicitly requests #still in browsers that isolate image media queries. */
 :root:target * {animation:none !important}
-@keyframes bud0 {0%,0.1% {opacity:0} 1%,100% {opacity:1}}
-@keyframes bud1 {0%,1.1% {opacity:0} 2%,100% {opacity:1}}
-@keyframes bud2 {0%,2.1% {opacity:0} 3%,100% {opacity:1}}
-@keyframes bud3 {0%,3.1% {opacity:0} 4%,100% {opacity:1}}
-@keyframes bud4 {0%,4.1% {opacity:0} 5%,100% {opacity:1}}
-@keyframes bud5 {0%,5.1% {opacity:0} 6%,100% {opacity:1}}
-@keyframes bud6 {0%,6.1% {opacity:0} 7%,100% {opacity:1}}
-@keyframes bud7 {0%,7.1% {opacity:0} 8%,100% {opacity:1}}
-@keyframes bud8 {0%,8.1% {opacity:0} 9%,100% {opacity:1}}
-@keyframes bud9 {0%,9.1% {opacity:0} 10%,100% {opacity:1}}
-@keyframes bud10 {0%,10.1% {opacity:0} 11%,100% {opacity:1}}
-@keyframes bud11 {0%,11.1% {opacity:0} 12%,100% {opacity:1}}
-@keyframes bud12 {0%,12.1% {opacity:0} 13%,100% {opacity:1}}
-@keyframes bud13 {0%,13.1% {opacity:0} 14%,100% {opacity:1}}
-@keyframes bud14 {0%,14.1% {opacity:0} 15%,100% {opacity:1}}
-@keyframes bud15 {0%,15.1% {opacity:0} 16%,100% {opacity:1}}
-@keyframes bud16 {0%,16.1% {opacity:0} 17%,100% {opacity:1}}
-@keyframes bud17 {0%,17.1% {opacity:0} 18%,100% {opacity:1}}
-@keyframes bud18 {0%,18.1% {opacity:0} 19%,100% {opacity:1}}
-@keyframes bud19 {0%,19.1% {opacity:0} 20%,100% {opacity:1}}
-@keyframes bud20 {0%,20.1% {opacity:0} 21%,100% {opacity:1}}
-@keyframes bud21 {0%,21.1% {opacity:0} 22%,100% {opacity:1}}
-@keyframes bud22 {0%,22.1% {opacity:0} 23%,100% {opacity:1}}
-@keyframes bud23 {0%,23.1% {opacity:0} 24%,100% {opacity:1}}
-@keyframes bud24 {0%,24.1% {opacity:0} 25%,100% {opacity:1}}
+@keyframes bud0 {0%,0.2% {opacity:0} 2%,100% {opacity:1}}
+@keyframes bud1 {0%,2.2% {opacity:0} 4%,100% {opacity:1}}
+@keyframes bud2 {0%,4.2% {opacity:0} 6%,100% {opacity:1}}
+@keyframes bud3 {0%,6.2% {opacity:0} 8%,100% {opacity:1}}
+@keyframes bud4 {0%,8.2% {opacity:0} 10%,100% {opacity:1}}
+@keyframes bud5 {0%,10.2% {opacity:0} 12%,100% {opacity:1}}
+@keyframes bud6 {0%,12.2% {opacity:0} 14%,100% {opacity:1}}
+@keyframes bud7 {0%,14.2% {opacity:0} 16%,100% {opacity:1}}
+@keyframes bud8 {0%,16.2% {opacity:0} 18%,100% {opacity:1}}
+@keyframes bud9 {0%,18.2% {opacity:0} 20%,100% {opacity:1}}
+@keyframes bud10 {0%,20.2% {opacity:0} 22%,100% {opacity:1}}
+@keyframes bud11 {0%,22.2% {opacity:0} 24%,100% {opacity:1}}
+@keyframes bud12 {0%,24.2% {opacity:0} 26%,100% {opacity:1}}
+@keyframes bud13 {0%,26.2% {opacity:0} 28%,100% {opacity:1}}
+@keyframes bud14 {0%,28.2% {opacity:0} 30%,100% {opacity:1}}
+@keyframes bud15 {0%,30.2% {opacity:0} 32%,100% {opacity:1}}
+@keyframes bud16 {0%,32.2% {opacity:0} 34%,100% {opacity:1}}
+@keyframes bud17 {0%,34.2% {opacity:0} 36%,100% {opacity:1}}
+@keyframes bud18 {0%,36.2% {opacity:0} 38%,100% {opacity:1}}
+@keyframes bud19 {0%,38.2% {opacity:0} 40%,100% {opacity:1}}
+@keyframes bud20 {0%,40.2% {opacity:0} 42%,100% {opacity:1}}
+@keyframes bud21 {0%,42.2% {opacity:0} 44%,100% {opacity:1}}
+@keyframes bud22 {0%,44.2% {opacity:0} 46%,100% {opacity:1}}
+@keyframes bud23 {0%,46.2% {opacity:0} 48%,100% {opacity:1}}
+@keyframes bud24 {0%,48.2% {opacity:0} 50%,100% {opacity:1}}
 @keyframes grow {
   0% {opacity:0;transform:scale(.56)}
-  2% {opacity:1}
-  25%,97% {opacity:1;transform:scale(1)}
+  4% {opacity:1}
+  50%,97% {opacity:1;transform:scale(1)}
   100% {opacity:0;transform:scale(1)}
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tree {animation:grow 12s -9s infinite ease-out}
-  .age0 {animation:bud0 12s -9s infinite linear}
-  .age1 {animation:bud1 12s -9s infinite linear}
-  .age2 {animation:bud2 12s -9s infinite linear}
-  .age3 {animation:bud3 12s -9s infinite linear}
-  .age4 {animation:bud4 12s -9s infinite linear}
-  .age5 {animation:bud5 12s -9s infinite linear}
-  .age6 {animation:bud6 12s -9s infinite linear}
-  .age7 {animation:bud7 12s -9s infinite linear}
-  .age8 {animation:bud8 12s -9s infinite linear}
-  .age9 {animation:bud9 12s -9s infinite linear}
-  .age10 {animation:bud10 12s -9s infinite linear}
-  .age11 {animation:bud11 12s -9s infinite linear}
-  .age12 {animation:bud12 12s -9s infinite linear}
-  .age13 {animation:bud13 12s -9s infinite linear}
-  .age14 {animation:bud14 12s -9s infinite linear}
-  .age15 {animation:bud15 12s -9s infinite linear}
-  .age16 {animation:bud16 12s -9s infinite linear}
-  .age17 {animation:bud17 12s -9s infinite linear}
-  .age18 {animation:bud18 12s -9s infinite linear}
-  .age19 {animation:bud19 12s -9s infinite linear}
-  .age20 {animation:bud20 12s -9s infinite linear}
-  .age21 {animation:bud21 12s -9s infinite linear}
-  .age22 {animation:bud22 12s -9s infinite linear}
-  .age23 {animation:bud23 12s -9s infinite linear}
-  .age24 {animation:bud24 12s -9s infinite linear}
+  .age0 {animation:bud0 6s -3s infinite linear}
+  .age1 {animation:bud1 6s -3s infinite linear}
+  .age2 {animation:bud2 6s -3s infinite linear}
+  .age3 {animation:bud3 6s -3s infinite linear}
+  .age4 {animation:bud4 6s -3s infinite linear}
+  .age5 {animation:bud5 6s -3s infinite linear}
+  .age6 {animation:bud6 6s -3s infinite linear}
+  .age7 {animation:bud7 6s -3s infinite linear}
+  .age8 {animation:bud8 6s -3s infinite linear}
+  .age9 {animation:bud9 6s -3s infinite linear}
+  .age10 {animation:bud10 6s -3s infinite linear}
+  .age11 {animation:bud11 6s -3s infinite linear}
+  .age12 {animation:bud12 6s -3s infinite linear}
+  .age13 {animation:bud13 6s -3s infinite linear}
+  .age14 {animation:bud14 6s -3s infinite linear}
+  .age15 {animation:bud15 6s -3s infinite linear}
+  .age16 {animation:bud16 6s -3s infinite linear}
+  .age17 {animation:bud17 6s -3s infinite linear}
+  .age18 {animation:bud18 6s -3s infinite linear}
+  .age19 {animation:bud19 6s -3s infinite linear}
+  .age20 {animation:bud20 6s -3s infinite linear}
+  .age21 {animation:bud21 6s -3s infinite linear}
+  .age22 {animation:bud22 6s -3s infinite linear}
+  .age23 {animation:bud23 6s -3s infinite linear}
+  .age24 {animation:bud24 6s -3s infinite linear}
+  .tree {animation:grow 6s -3s infinite ease-out}
 }
 </style>
 <rect width="860" height="276" fill="#0d1117" rx="12"/>
