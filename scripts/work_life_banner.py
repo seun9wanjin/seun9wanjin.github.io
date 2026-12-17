@@ -1,4 +1,4 @@
-"""Draw the GitHub README version of the interactive work/life garden."""
+"""Draw the GitHub profile banner with an animated pixel companion."""
 from math import ceil, sqrt
 from random import Random
 
@@ -9,11 +9,50 @@ GREENS = ("#aff4b0", "#63df86", "#2fbd68", "#16814b")
 # The SVG stays fully drawn even when an image viewer ignores CSS animation.
 BANNER_CSS = """
 text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
-@keyframes stride {0%,100% {transform:translateY(0)} 50% {transform:translateY(-0.55px)}}
+/* Eight drawings per stride. The first one is also the still illustration. */
+.run {--cycle:.72s; --lift:-1.6px}
+.walk {--cycle:1.28s; --lift:-.8px}
+.stand {--cycle:5.6s; --lift:-.5px}
+@keyframes flipbook {0% {opacity:1} 12.5%,100% {opacity:0}}
+@keyframes stride {
+  0%,100% {transform:translateY(var(--lift))}
+  50% {transform:translateY(0)}
+}
+@keyframes scarf {
+  0%,100% {transform:rotate(-10deg)}
+  50% {transform:rotate(8deg)}
+}
+@keyframes trail {
+  0% {transform:translate(3px,0); opacity:0}
+  25% {opacity:1}
+  100% {transform:translate(-5px,-1px); opacity:0}
+}
+@keyframes blink {
+  0%,47%,51%,100% {transform:scaleY(1)}
+  49% {transform:scaleY(.16)}
+}
+@keyframes shade {
+  0%,100% {transform:scaleX(.87); opacity:.78}
+  50% {transform:scaleX(1); opacity:1}
+}
 @keyframes twinkle {0%,65%,100% {opacity:1} 80% {opacity:0.28}}
 @keyframes shimmer {0%,66%,100% {opacity:1} 82% {opacity:0.82;fill:#b3ffaf}}
 @media (prefers-reduced-motion: no-preference) {
-  .stride {animation:stride 2.4s ease-in-out infinite}
+  .frame {animation:flipbook var(--cycle) steps(1,end) infinite}
+  .f1 {animation-delay:calc(var(--cycle) * -0.875)}
+  .f2 {animation-delay:calc(var(--cycle) * -0.75)}
+  .f3 {animation-delay:calc(var(--cycle) * -0.625)}
+  .f4 {animation-delay:calc(var(--cycle) * -0.5)}
+  .f5 {animation-delay:calc(var(--cycle) * -0.375)}
+  .f6 {animation-delay:calc(var(--cycle) * -0.25)}
+  .f7 {animation-delay:calc(var(--cycle) * -0.125)}
+  .stride {animation:stride calc(var(--cycle) / 2) ease-in-out infinite}
+  .run .scarf {transform-origin:-6px 21px; animation:scarf .36s ease-in-out -.08s infinite}
+  .walk .scarf {transform-origin:-6px 21px; animation:scarf .64s ease-in-out -.12s infinite}
+  .eyes {transform-origin:0 15px; animation:blink 4.3s linear infinite}
+  .run .shadow {animation:shade .36s ease-in-out infinite}
+  .wind {animation:trail .36s linear infinite}
+  .dust {animation:trail .36s linear -.18s infinite}
   .star {animation:twinkle 3.8s ease-in-out infinite}
   .ring {animation:twinkle 4.4s ease-in-out -2s infinite}
   .diamond {animation:twinkle 4.8s ease-in-out -3s infinite}
@@ -76,7 +115,7 @@ colors={
 
 
 def robot(pose):
-    """Three visual presets. No health, location or device data is loaded."""
+    """Animate one of three presets. Walking and running use opposing limbs."""
     pace = ("stand", "walk", "run").index(pose)
     parts=[]
     pitch=4.45
@@ -95,88 +134,104 @@ def robot(pose):
         parts.append(f'<g{tag} transform="translate({x} {y}) scale({s})">')
     def end():
         parts.append('</g>')
-    # Ground plane
+    def start(name):
+        parts.append(f'<g class="{name}">')
+
+    def frame(i):
+        # Static viewers without a CSS engine show only the first drawing.
+        parts.append(f'<g class="frame f{i}" opacity="{int(i == 0)}">')
+
+    start("shadow")
     box(-13,37,25,1,'#192b3a')
     box(-10,36,20,1,'#1e3546')
     box(-8,37,15,1,'#233c4d')
+    end()
     if pace==2:
-        box(-22,25,6,.8,'f');box(-20,28,5,.8,'t');box(-23,28,2,.8,'u')
-        box(-17,35,3,.8,'f');box(-15,33,2,.8,'t')
-    elif pace==1:
-        box(-18,30,3,.7,'f');box(-20,32,4,.7,'u')
-    # Individual paths and shoes.
-    if pace==2:
-        sprite(-13,29,"""
-..........dodd
-..tcc....dsod
-..clis..dsood
-..fillsoood
-...tissod
-....ftfd
-""")
-        sprite(1,28,"""
-.ddodd
-.dmsso
-..doso....ff
-...doooodtiic
-....dossclllc
-.....dffllmsf
-......cttttf
-.......ffff
-""")
-    elif pace==1:
-        sprite(-9,28,"""
-....dooood
-....dsmso
-...dmsso
-..dsood
-.difffd
-.immmcc
-.dffffd
-""")
-        sprite(1,29,"""
-doosd
-dmsso
-.dmsod
-.ddfffd
-.ddliiil
-.ddllllls
-..ftttttf
-""")
-    else:
-        for x in [-6,1]:
-            sprite(x,30,"""
-.dosd.
-.dmsd.
-.dood.
-dflifd
-dillms
-fttttf
-""")
-    # Keep feet grounded. An inner group preserves the pose's original offset.
-    group(0,[-0.3,-.5,-1.1][pace])
-    parts.append('<g class="stride">')
-    # Far arm and mitten
-    if pace==2:
-        sprite(5,19,"""
-......dwwd
-.....dwiil
-.dd..cllms
-dlsdddtss
-dmlosood
-.dooodd
-""")
-    else:
-        sprite(5,22,"""
-dd
-dssd
-.dmod
-..dod
-..cftd
-..ilms
-..lmmd
-...dd
-""")
+        start("wind")
+        box(-22,25,6,.8,'f')
+        box(-20,28,5,.8,'t')
+        box(-23,28,2,.8,'u')
+        end()
+        start("dust")
+        box(-17,35,3,.8,'f')
+        box(-15,33,2,.8,'t')
+        box(-20,35,1,1,'u')
+        end()
+
+    # Knee and ankle positions stay in ground coordinates so the planted
+    # shoe moves backwards at a fixed height while the torso bobs above it.
+    legs = [
+        (-5,31,-9,31), (-3,31,-8,29), (1,31,-4,31), (4,30,1,32),
+        (6,29,7,32), (5,30,5,34), (2,32,0,34), (-3,31,-5,34),
+    ]
+    # Elbow and wrist positions run opposite to the same side's foot.
+    arms = [
+        (0,28,4,25), (-1,28,3,26), (-4,28,0,28), (-7,27,-5,30),
+        (-9,26,-10,29), (-8,27,-8,30), (-5,28,-3,30), (-2,28,1,27),
+    ]
+
+    if pace==1:
+        legs = [
+            (-3,31,-6,34), (-1,31,-4,33), (2,31,-1,32), (3,31,2,33),
+            (4,31,5,34), (3,31,3,34), (1,31,0,34), (-1,31,-3,34),
+        ]
+        arms = [
+            (-3,27,0,29), (-4,27,-1,29), (-5,27,-4,30), (-7,27,-6,30),
+            (-8,27,-8,29), (-7,27,-6,30), (-5,27,-4,30), (-4,27,-2,29),
+        ]
+
+    def limb(start, joint, tip, near):
+        # Fill a small three-tone pixel grid along an articulated polyline.
+        cells = {}
+        for (x,y),(u,v) in ((start,joint),(joint,tip)):
+            steps=max(abs(x-u), abs(y-v), 1)
+            for i in range(steps+1):
+                a=round(x+(u-x)*i/steps)
+                b=round(y+(v-y)*i/steps)
+                for dx,dy in ((0,0),(-1,0),(0,-1),(1,0),(0,1)):
+                    cells[a+dx,b+dy] = 's' if near else 'o'
+                cells[a,b-1] = 'm' if near else 's'
+        border = {(x+dx,y+dy):'d' for x,y in cells for dx,dy in ((-1,0),(1,0),(0,-1),(0,1))}
+        grid={**border,**cells}
+        for c in sorted(set(grid.values())):
+            path=''.join(f'M{x} {y}h1v1h-1z' for (x,y),tone in grid.items() if tone==c)
+            parts.append(f'<path fill="{colors[c]}" d="{path}"/>')
+
+    if not pace:
+        for x in (-6,1):
+            sprite(x,30,".dosd.\n.dmsd.\n.dood.\ndflifd\ndillms\nfttttf")
+
+    for i in range(8 if pace else 0):
+        frame(i)
+        for near in (False,True):
+            phase=i if near else (i+4)%8
+            k,h,x,y=legs[phase]
+            limb((-1 if near else 1,28), (k,h),(x,y),near)
+            if pace==2 and phase in (0,1,2):
+                sprite(x-3,y-2,".ftt.\nflils\nflmmd\n.fts.\n..fd.")
+            else:
+                sprite(x-2,y-2,".ff...\nflwll.\nflmmls\n.ftttf" if near else
+                               ".fu...\nflmm..\nfsmmms\n.uffff")
+        end()
+
+    def arms_layer(near):
+        if not pace:
+            if near:
+                sprite(-9,23,".....dood\n....dliio\n...dilmso\n..dmsosd\n.dcttfd\ndiwilmd\ndillmsd\n.dmssd")
+            else:
+                sprite(5,22,"dd\ndssd\n.dmod\n..dod\n..cftd\n..ilms\n..lmmd\n...dd")
+            return
+        for i in range(8):
+            frame(i)
+            a,b,x,y=arms[i if near else (i+4)%8]
+            if not near:
+                a,x=8+a,8+x
+            limb((-5 if near else 4,24),(a,b),(x,y),near)
+            sprite(x-2,y-2,".ctt.\ndwiil\ndillm\ndllms\n.dsd.")
+            end()
+
+    start("stride")
+    arms_layer(False)
     # Vest, utility pack and scarf
     sprite(-9,20,"""
 ..ddddddddddd
@@ -190,6 +245,7 @@ dffdooilldttdlmo
 ..dddosmmmmmssd
 ....dddooooodd
 """)
+    start("scarf")
     if pace==2:
         sprite(-16,19,"""
 ...aaaxxx
@@ -214,22 +270,14 @@ dffdooilldttdlmo
 .aax
 .xx
 """)
+    end()
     sprite(-7,20,"""
 .yyyyyyyyyaaa
 .aaayyyyyaaaax
 ..xxaaaaaaxxx
 ...rrrrrrr
 """)
-    sprite(-11 if pace==2 else -9,22 if pace==2 else 23,"""
-.....dood
-....dliio
-...dilmso
-..dmsosd
-.dcttfd
-diwilmd
-dillmsd
-.dmssd
-""")
+    arms_layer(True)
     # Ear pads, pearl shell and inset display
     sprite(-13,7,"""
 .....sssssssssssssssss
@@ -266,9 +314,11 @@ dillmsd
 """)
     # Glowing eyes and fixed friendly expression. No affect signal here.
     group(1,0)
+    start("eyes")
     for x in (-5,4):
         box(x-1,13,4,5,'u')
         box(x,13,2,5,'c');box(x,13,2,3,'b');box(x,13,1,1,'w')
+    end()
     box(-7,17,2,.78,'r');box(6,17,2,.78,'r')
     box(-1,17,1,1,'b');box(2,17,1,1,'b');box(0,18,2,1,'c')
     end()
@@ -296,7 +346,6 @@ dillmsd
 yaax
 .ax
 """)
-    end()
     end()
     # Star, ring and diamond.
     group(16, 6, .78, "star")
@@ -331,7 +380,7 @@ xyyyx
         end()
         box(-16,3,.9,.9,'v')
         box(16,14,.9,.9,'a')
-    return f'<g transform="translate(725 61) scale({pitch})">'+''.join(parts)+'</g>'
+    return f'<g class="{pose}" transform="translate(725 61) scale({pitch})">'+''.join(parts)+'</g>'
 
 
 def canopy(colors=GREENS):
