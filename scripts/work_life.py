@@ -1,4 +1,5 @@
-"""Export only daily counts from the anonymous GitHub contribution calendar."""
+"""Refresh the banner from a public pose and anonymous contribution counts."""
+import argparse
 import json
 import re
 from datetime import date, datetime, timezone
@@ -60,9 +61,25 @@ def activity(through: date) -> dict:
     return {"start": START.isoformat(), "through": through.isoformat(), "days": days, "total": sum(days)}
 
 
+def saved_activity():
+    """A pose push can update the banner without waiting for the contribution service."""
+    if OUTPUT.is_symlink() or OUTPUT.stat().st_size > 512000:
+        raise ValueError("Unexpected calendar file")
+    data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    days = data["days"]
+    if (data["start"] != START.isoformat() or not isinstance(days, list) or not days
+            or len(days) != (date.fromisoformat(data["through"]) - START).days + 1
+            or not all(type(n) is int and 0 <= n <= 1000000 for n in days)
+            or type(data["total"]) is not int or data["total"] != sum(days)):
+        raise ValueError("Invalid saved calendar")
+    return data
+
+
 def main():
-    data = activity(datetime.now(timezone.utc).date())
-    encoded = json.dumps(data, separators=(",", ":")) + "\n"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pose-only", action="store_true", help="Reuse the last public calendar")
+    pose_only = parser.parse_args().pose_only
+    data = saved_activity() if pose_only else activity(datetime.now(timezone.utc).date())
     pose = OUTPUT.with_name("life.json")
     if pose.is_symlink() or pose.stat().st_size > 64:
         raise ValueError("Expected a small pose preset")
@@ -70,7 +87,10 @@ def main():
     if not isinstance(style, dict):
         raise ValueError("Expected an object with one pose")
     banner = render(data["total"], style)
-    for path, text in ((OUTPUT, encoded), (OUTPUT.with_name("header.svg"), banner)):
+    files = {OUTPUT.with_name("header.svg"): banner}
+    if not pose_only:
+        files[OUTPUT] = json.dumps(data, separators=(",", ":")) + "\n"
+    for path, text in files.items():
         if path.is_symlink():
             raise ValueError("Unexpected output location")
         if not path.is_file() or path.read_text(encoding="utf-8") != text:
