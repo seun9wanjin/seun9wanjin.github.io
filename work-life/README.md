@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/seun9wanjin/seun9wanjin.github.io/main/work-life/header.svg?v=five-topics#still">
-  <img src="https://raw.githubusercontent.com/seun9wanjin/seun9wanjin.github.io/main/work-life/header.svg?v=five-topics" alt="Seungwan Jin · Digital Self. The tree grows with GitHub contributions. Green leaves represent personal sensing, blue user representation, yellow longitudinal personalization, purple AI4Science, and gray web and tools. A pixel robot moves alongside it.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/seun9wanjin/seun9wanjin.github.io/main/work-life/header.svg?v=coral#still">
+  <img src="https://raw.githubusercontent.com/seun9wanjin/seun9wanjin.github.io/main/work-life/header.svg?v=coral" alt="Seungwan Jin · Digital Self. The tree grows with GitHub contributions. Leaf colors show the project mix. Yellow marks personal sensing, blue marks user representation, green marks longitudinal personalization, purple marks AI4Science, and coral marks web and tools. A pixel robot moves alongside it.">
 </picture>
 
 ## Digital Self

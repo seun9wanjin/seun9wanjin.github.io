@@ -6,11 +6,11 @@ USER = "seun9wanjin"
 START_YEAR = 2026
 GREENS = ("#aff4b0", "#63df86", "#2fbd68", "#16814b")
 TOPICS = (
-    ("personal-sensing", ("#afffd5", "#65e8a9", "#31bd80", "#138157")),
+    ("personal-sensing", ("#fff3ae", "#ffda64", "#eeb438", "#bd8323")),
     ("user-representation", ("#a6f2ff", "#59d8ff", "#2aabed", "#1476b7")),
-    ("longitudinal-personalization", ("#fff3ae", "#ffda64", "#eeb438", "#bd8323")),
+    ("longitudinal-personalization", ("#afffd5", "#65e8a9", "#31bd80", "#138157")),
     ("AI4Science", ("#e4d3ff", "#c2a3ff", "#9b75ef", "#7251bd")),
-    ("web-and-tools", ("#dce5f1", "#afc0d4", "#879ab3", "#627590")),
+    ("web-and-tools", ("#ffdac2", "#ff987c", "#ef7057", "#ba4e41")),
 )
 GROW_SECONDS = 3
 HOLD_SECONDS = 3
