@@ -75,6 +75,13 @@ def saved_activity():
     return data
 
 
+def preset_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Duplicate preset field")
+    return fields
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pose-only", action="store_true", help="Reuse the last public calendar")
@@ -83,7 +90,7 @@ def main():
     pose = OUTPUT.with_name("life.json")
     if pose.is_symlink() or pose.stat().st_size > 64:
         raise ValueError("Expected a small pose preset")
-    style = json.loads(pose.read_text(encoding="utf-8"))
+    style = json.loads(pose.read_text(encoding="utf-8"), object_pairs_hook=preset_fields)
     if not isinstance(style, dict):
         raise ValueError("Expected an object with one pose")
     banner = render(data["total"], style)

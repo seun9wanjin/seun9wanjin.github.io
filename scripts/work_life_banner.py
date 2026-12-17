@@ -12,9 +12,9 @@ GROWTH_STAGES = 25
 
 def growth_css():
     """One clock for the whole tree so later buds never linger after a reset."""
-    # Enter during the hold so a visitor sees the full tree on first paint.
+    # Start at the roots, then hold the completed tree before growing again.
     period = GROW_SECONDS + HOLD_SECONDS
-    timing = f"{period}s -{GROW_SECONDS}s infinite"
+    timing = f"{period}s infinite"
     grown = 100 * GROW_SECONDS / period
     step = grown / GROWTH_STAGES
     keys, rules = [], []
@@ -24,10 +24,8 @@ def growth_css():
         rules.append(f"  .age{stage} {{animation:bud{stage} {timing} linear}}")
     # The animated group has its own origin at the root. The pot stays still.
     keys.append(f"""@keyframes grow {{
-  0% {{opacity:0;transform:scale(.56)}}
-  4% {{opacity:1}}
-  {grown:g}%,97% {{opacity:1;transform:scale(1)}}
-  100% {{opacity:0;transform:scale(1)}}
+  0% {{transform:scale(.48)}}
+  {grown:g}%,100% {{transform:scale(1)}}
 }}""")
     rules.append(f"  .tree {{animation:grow {timing} ease-out}}")
     return "\n".join([*keys, "@media (prefers-reduced-motion: no-preference) {", *rules, "}", ""])
@@ -49,13 +47,16 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
   50% {transform:rotate(8deg)}
 }
 @keyframes trail {
-  0% {transform:translate(3px,0); opacity:0}
-  25% {opacity:1}
-  100% {transform:translate(-5px,-1px); opacity:0}
+  0%,100% {transform:translate(0,0);opacity:.65}
+  50% {transform:translate(-2px,-1.5px);opacity:1}
 }
 @keyframes blink {
   0%,47%,51%,100% {transform:scaleY(1)}
   49% {transform:scaleY(.16)}
+}
+@keyframes drowse {
+  0%,60%,76%,100% {transform:scaleY(1)}
+  66%,70% {transform:scaleY(.25)}
 }
 @keyframes shade {
   0%,100% {transform:scaleX(.87); opacity:.78}
@@ -76,9 +77,11 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
   .run .scarf {transform-origin:-6px 21px; animation:scarf .36s ease-in-out -.08s infinite}
   .walk .scarf {transform-origin:-6px 21px; animation:scarf .64s ease-in-out -.12s infinite}
   .eyes {transform-origin:0 15px; animation:blink 4.3s linear infinite}
+  .eyes.soft {animation:drowse 5.2s ease-in-out infinite}
   .run .shadow {animation:shade .36s ease-in-out infinite}
-  .wind {animation:trail .36s linear infinite}
-  .dust {animation:trail .36s linear -.18s infinite}
+  .trail path {animation:trail 1.2s ease-in-out infinite}
+  .trail path:nth-child(even) {animation-delay:-.6s}
+  .trail path:nth-child(3n) {animation-delay:-.3s}
   .star {animation:twinkle 3.8s ease-in-out infinite}
   .ring {animation:twinkle 4.4s ease-in-out -2s infinite}
   .diamond {animation:twinkle 4.8s ease-in-out -3s infinite}
@@ -140,7 +143,7 @@ colors={
 }
 
 
-def robot(pose):
+def robot(pose, eyes="round", trail=None):
     """Animate one of three presets. Walking and running use opposing limbs."""
     pace = ("stand", "walk", "run").index(pose)
     parts=[]
@@ -172,16 +175,23 @@ def robot(pose):
     box(-10,36,20,1,'#1e3546')
     box(-8,37,15,1,'#233c4d')
     end()
-    if pace==2:
-        start("wind")
-        box(-22,25,6,.8,'f')
-        box(-20,28,5,.8,'t')
-        box(-23,28,2,.8,'u')
+    if trail:
+        # A segmented ellipse under the feet and a matching wake of pixels.
+        # The preset controls both, independent of the stride.
+        level = ("low", "mid", "high").index(trail)
+        color = ("#69cce1", "#49e7d8", "#7effb5")[level]
+        start("activity-ring")
+        for i in range(3):
+            segment = ("M-14 37a14 2.15 0 0 1 20.8 -1.88",
+                       "M7.7 35.2a14 2.15 0 0 1 0 3.6",
+                       "M6.8 38.88a14 2.15 0 0 1 -20.8 -1.78")[i]
+            shade = color if i <= level else "#30445e"
+            parts.append(f'<path d="{segment}" fill="none" stroke="{shade}" stroke-width=".54"/>')
         end()
-        start("dust")
-        box(-17,35,3,.8,'f')
-        box(-15,33,2,.8,'t')
-        box(-20,35,1,1,'u')
+        start("trail")
+        for x,y,size in [(-15,33,1.2),(-18,30,.95),(-21,33,.8),
+                         (-21,27,1.25),(-25,30,.75),(-17,26,.72)][:(1,3,6)[level]]:
+            parts.append(f'<path fill="{color}" d="M{x} {y}h{size}v{size}h-{size}z"/>')
         end()
 
     # Knee and ankle positions stay in ground coordinates so the planted
@@ -338,12 +348,17 @@ dffdooilldttdlmo
 .fttf
 .fuf
 """)
-    # Glowing eyes and fixed friendly expression. No affect signal here.
+    # The three eyelid shapes stay distinct with motion disabled.
     group(1,0)
-    start("eyes")
+    start("eyes " + eyes)
     for x in (-5,4):
-        box(x-1,13,4,5,'u')
-        box(x,13,2,5,'c');box(x,13,2,3,'b');box(x,13,1,1,'w')
+        if eyes == "soft":
+            sprite(x-1,14,"uuuu\nbbbc\n.ft.")
+        elif eyes == "wide":
+            sprite(x-1,12,".bb.\nbwwc\nbwbc\nbbcc\nccct\n.tt.")
+        else:
+            box(x-1,13,4,5,'u')
+            box(x,13,2,5,'c');box(x,13,2,3,'b');box(x,13,1,1,'w')
     end()
     box(-7,17,2,.78,'r');box(6,17,2,.78,'r')
     box(-1,17,1,1,'b');box(2,17,1,1,'b');box(0,18,2,1,'c')
@@ -437,9 +452,11 @@ def render(count: int, style=None) -> str:
     if not isinstance(count, int) or count < 0:
         raise ValueError("Expected a nonnegative contribution count")
     if style is not None:
-        if (not isinstance(style, dict) or set(style) != {"pose"} or
-                style["pose"] not in ("stand", "walk", "run")):
-            raise ValueError("Expected exactly one preset")
+        choices = {"pose": ("stand", "walk", "run"), "eyes": ("soft", "round", "wide"),
+                   "trail": ("low", "mid", "high")}
+        if (not isinstance(style, dict) or "pose" not in style or
+                any(k not in choices or v not in choices[k] for k, v in style.items())):
+            raise ValueError("Unexpected appearance preset")
     slots, info = canopy()
     # Split full cells into smaller leaves. At high counts group units to bound file size.
     unit = 1
@@ -528,7 +545,7 @@ def render(count: int, style=None) -> str:
         pixel(515+x*step, 51+28*step, "#7590a0")
     if style:
         chunks.append("</g>")
-        chunks.append(robot(style["pose"]))
+        chunks.append(robot(**style))
         for x, label, color in [(463, "work", "#7ee39e"), (725, "life", "#8adbec")]:
             chunks.append(f'<text x="{x}" y="257" text-anchor="middle" font-size="15" fill="{color}">{label}</text>')
     chunks.append("</svg>\n")
