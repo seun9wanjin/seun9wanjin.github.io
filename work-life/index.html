@@ -25,8 +25,8 @@
       <g id="sky"></g><g id="ground"></g><g id="tree"></g><g id="sprite"></g><g id="lights"></g>
     </svg>
     <div class="headline left"><span class="tag">Work</span><div><strong id="total">…</strong> <span>contributions</span></div></div>
-    <div class="headline right"><span class="tag">Life</span><div><strong>Sprout</strong> <span id="state"></span></div></div>
-    <button class="hit" id="companion" aria-label="Change Sprout’s pace" title="Change Sprout’s pace"></button>
+    <div class="headline right" role="status" aria-atomic="true"><span class="tag">Life · <span id="pose-mode">Default</span></span><div><strong>Sprout</strong> <span id="state"></span></div></div>
+    <button class="hit" id="companion" aria-label="Preview Sprout’s next pose" title="Preview Sprout’s next pose"></button>
   </section>
   <div class="controls">
     <div class="rail">
@@ -49,9 +49,13 @@
   </div>
   <footer>
     <span id="status" role="status">Fetching GitHub activity…</span>
-    <div class="row"><span class="pace">Preview pose</span><div class="range" role="group" aria-label="Preview a pose">
-      <button data-pose="stand">Stand</button><button data-pose="walk">Walk</button><button data-pose="run">Run</button>
-    </div></div>
+    <div class="range poses" role="group" aria-label="Sprout’s pose">
+      <button id="profile" aria-pressed="true" title="Return to the saved pose">Default · Walk</button>
+      <span class="pace">Preview</span>
+      <button data-pose="stand" aria-pressed="false">Stand</button>
+      <button data-pose="walk" aria-pressed="false">Walk</button>
+      <button data-pose="run" aria-pressed="false">Run</button>
+    </div>
   </footer>
   <noscript>Enable JavaScript to replay the contribution history.</noscript>
 </main>
@@ -59,7 +63,8 @@
   <button id="close" aria-label="Close">×</button>
   <h2 id="info-heading">Inside the garden</h2>
   <p><b>Work</b> grows with Seungwan’s public GitHub contribution count since January 2026, including anonymous contributions when displayed on GitHub. Drag the timeline or press play to watch it grow. The calendar is checked every 15 minutes. GitHub and its caches can delay updates.</p>
-  <p><b>Life</b> is Sprout, a little pixel robot. Tap the robot to try a different pace. Changes stay in your tab. Sprout’s default pose is a visual choice. This page has no access to health records.</p>
+  <p><b>Life</b> shows Sprout’s saved profile pose. Seungwan’s Mac can share one pose for the latest completed day. No step counts or medical information are sent to this site.</p>
+  <p>Tap Sprout or choose Stand, Walk or Run to preview a pose in this tab. Choose <b>Profile</b> to return to the saved pose. If no pose is available, Sprout walks by default. The timeline only replays the tree.</p>
   <p>The sky follows the current time in Seoul, even during replay. Calendar dates follow GitHub’s contribution grid.</p>
   <a href="https://github.com/seun9wanjin/seun9wanjin.github.io/tree/main/work-life">View source ↗</a>
 </dialog>

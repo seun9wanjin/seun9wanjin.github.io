@@ -6,7 +6,8 @@
   const raw = 'https://raw.githubusercontent.com/seun9wanjin/seun9wanjin.github.io/main/work-life/';
   const day = 86400000;
   let view = 90, first = 0, end = 0, cursor = 0, timer, lastHour;
-  let calendar, cumulative, bars = [], activePose, preview = false, polling = false;
+  let calendar, cumulative, bars = [], polling = false;
+  let profilePose = null, previewPose = null, activePose;
   const clock = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Seoul',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'});
   const dateFormat = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
   function tick() {
@@ -15,17 +16,29 @@
     const hour=Number(time.slice(0,2));
     if(hour!==lastHour) { paintSky(hour); lastHour=hour; }
   }
-  function pose(name,manual=false) {
-    if(!poses.includes(name)) return;
-    if(manual) preview=true;
-    if(name===activePose) return;
-    activePose=name;
-    id('sprite').innerHTML=`<g transform="translate(706 318) scale(5.45)">${renderRobot(name)}</g>`;
-    id('state').textContent=names[poses.indexOf(name)];
-    document.querySelectorAll('[data-pose]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===name)));
+  function showPose() {
+    const saved=profilePose || 'walk';
+    const name=previewPose || saved;
+    const mode=previewPose?'Preview':profilePose?'Profile':'Default';
+    if(name!==activePose) {
+      activePose=name;
+      id('sprite').innerHTML=`<g transform="translate(706 318) scale(5.45)">${renderRobot(name)}</g>`;
+      id('state').textContent=names[poses.indexOf(name)];
+    }
+    id('pose-mode').textContent=mode;
+    id('pose-mode').classList.toggle('preview',!!previewPose);
+    id('profile').textContent=`${profilePose?'Profile':'Default'} · ${saved[0].toUpperCase()+saved.slice(1)}`;
+    id('profile').setAttribute('aria-pressed',String(!previewPose));
+    document.querySelectorAll('[data-pose]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===previewPose)));
   }
-  id('companion').onclick=()=>pose(poses[(poses.indexOf(activePose)+1)%3],true);
-  document.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>pose(b.dataset.pose,true));
+  function preview(name) {
+    if(name!==null && !poses.includes(name))return;
+    previewPose=name;
+    showPose();
+  }
+  id('profile').onclick=()=>preview(null);
+  id('companion').onclick=()=>preview(poses[(poses.indexOf(activePose)+1)%poses.length]);
+  document.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>preview(b.dataset.pose));
   const dateAt = index => dateFormat.format(Date.parse(calendar.start)+index*day);
   function position(index){
     cursor=Math.max(first,Math.min(index,end));
@@ -110,6 +123,22 @@
       return await response.json();
     } finally {clearTimeout(timeout)}
   }
+  async function refreshPose(remote){
+    // Keep the feed current during previews. Only the visitor can end their preview.
+    for(const base of remote?[raw,'./']:['./']){
+      try{
+        const data=await load(base+'life.json');
+        if(!data || typeof data!=='object' || Array.isArray(data) ||
+           Object.keys(data).length!==1 || !Object.hasOwn(data,'pose') ||
+           !poses.includes(data.pose))continue;
+        if(data.pose!==profilePose){
+          profilePose=data.pose;
+          showPose();
+        }
+        return;
+      }catch{ /* Try the Pages copy, then retain the last valid pose. */ }
+    }
+  }
   async function refresh(){
     if(polling || document.hidden)return;
     polling=true;
@@ -117,23 +146,21 @@
     // A bot commit can precede a Pages rebuild. Read the newest tracked files directly.
     const remote=location.hostname==='seun9wanjin.github.io';
     const base=remote?raw:'./';
+    const life=refreshPose(remote);
     if(remote&&!calendar){
       try{apply(await load('./activity.json'))}catch{}
     }
     try{
-      const [activity,life]=await Promise.allSettled([load(base+'activity.json'),load(base+'life.json')]);
-      if(life.status==='fulfilled'&&!preview) pose(life.value.pose);
-      if(activity.status==='rejected') throw Error();
-      apply(activity.value);
+      apply(await load(base+'activity.json'));
       const old=Date.now()-Date.parse(calendar.through)>day*2;
       status.className=old?'':'ok';
       status.textContent='GitHub · through '+dateAt(end);
     }catch{
       status.className='error';
       status.textContent=calendar?'Saved calendar · '+dateAt(end):'Calendar offline · retrying';
-    }finally{polling=false}
+    }finally{await life;polling=false}
   }
-  tick();pose('walk');refresh();
+  tick();showPose();refresh();
   setInterval(tick,1000);
   setInterval(refresh,60000);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else refresh()});
