@@ -1,0 +1,39 @@
+name: Refresh work-life calendar
+
+on:
+  repository_dispatch:
+    types: [refresh-work-life]
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: work-life-calendar
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'seun9wanjin/seun9wanjin.github.io' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Read public contribution counts
+        run: python3 -B scripts/work_life.py
+      - name: Commit only changed counts or a new calendar day
+        shell: bash
+        run: |
+          git add -- work-life/activity.json
+          if git diff --cached --quiet -- work-life/activity.json; then
+            echo "No calendar changes."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh work-life calendar" -- work-life/activity.json
+          git push origin HEAD:"$GITHUB_REF"
