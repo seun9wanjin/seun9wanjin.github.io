@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="276" viewBox="0 0 860 276" role="img" aria-labelledby="t d">
-<title id="t">Seungwan Jin · Research</title>
+<title id="t">Seungwan Jin · Digital Self</title>
 <desc id="d">212 GitHub contributions since 2026. Green pixels represent the cumulative total in units of 1.</desc>
 <style>
 text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
@@ -65,13 +65,14 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <text x="836" y="23" font-size="13" fill="#71df9a" text-anchor="end">212 contributions</text>
 <path stroke="#27303b" d="M0 36.5h860"/>
 <g font-size="17" fill="#d3deea">
-<text x="29" y="73"><tspan fill="#4ce19d">❯</tspan><tspan x="52">whoami</tspan></text>
-<text x="29" y="117" font-weight="bold" font-size="41" fill="#f6f8fa" letter-spacing="-1.5">Seungwan Jin</text>
-<text x="29" y="158"><tspan fill="#4ce19d">❯</tspan><tspan x="52">tree </tspan><tspan fill="#8abbfa">research/</tspan></text>
+<text x="29" y="69"><tspan fill="#4ce19d">❯</tspan><tspan x="52">whoami</tspan></text>
+<text x="29" y="111" font-weight="bold" font-size="41" fill="#f6f8fa" letter-spacing="-1.5">Seungwan Jin</text>
+<text x="29" y="146"><tspan fill="#4ce19d">❯</tspan><tspan x="52">tree</tspan><tspan x="103" fill="#8abbfa">research/</tspan></text>
 </g>
-<text x="31" y="186" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#b6ceea">personal-sensing</tspan></text>
-<text x="31" y="212" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#b6ceea">longitudinal-modeling</tspan></text>
-<text x="31" y="238" font-size="18" fill="#7290a9">└──<tspan x="72" fill="#b6ceea">human-ai-interaction</tspan></text>
+<text x="31" y="173" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#7ee39e">digital-self</tspan></text>
+<text x="31" y="199" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#b6ceea">personal-sensing</tspan></text>
+<text x="31" y="225" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#b6ceea">longitudinal-modeling</tspan></text>
+<text x="31" y="251" font-size="18" fill="#7290a9">└──<tspan x="72" fill="#b6ceea">human-ai-interaction</tspan></text>
 <g transform="translate(463 136) scale(.765) translate(-654 -154)">
 <g transform="translate(654 229.75) scale(1.0153 0.9850) translate(-139 -178.75)">
 <rect x="121.55" y="171.60" width="6.40" height="6.40" rx="1.15" fill="#bd9062"/>

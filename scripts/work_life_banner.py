@@ -423,7 +423,7 @@ def render(count: int, style=None) -> str:
     height_scale = min(0.985, 0.52 + 0.48 * sqrt(count / 198))
     width_scale = min(1.24, 0.56 + 0.44 * sqrt(count / 198))
     chunks = [f"""<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="276" viewBox="0 0 860 276" role="img" aria-labelledby="t d">
-<title id="t">Seungwan Jin · Research</title>
+<title id="t">Seungwan Jin · Digital Self</title>
 <desc id="d">{count:,} GitHub contributions since {START_YEAR}. Green pixels represent the cumulative total in units of {unit}.</desc>
 <style>{BANNER_CSS}</style>
 <rect width="860" height="276" fill="#0d1117" rx="12"/>
@@ -434,13 +434,15 @@ def render(count: int, style=None) -> str:
 <text x="836" y="23" font-size="13" fill="#71df9a" text-anchor="end">{count:,} contribution{'s' if count != 1 else ''}</text>
 <path stroke="#27303b" d="M0 36.5h860"/>
 <g font-size="17" fill="#d3deea">
-<text x="29" y="73"><tspan fill="#4ce19d">❯</tspan><tspan x="52">whoami</tspan></text>
-<text x="29" y="117" font-weight="bold" font-size="41" fill="#f6f8fa" letter-spacing="-1.5">Seungwan Jin</text>
-<text x="29" y="158"><tspan fill="#4ce19d">❯</tspan><tspan x="52">tree </tspan><tspan fill="#8abbfa">research/</tspan></text>
+<text x="29" y="69"><tspan fill="#4ce19d">❯</tspan><tspan x="52">whoami</tspan></text>
+<text x="29" y="111" font-weight="bold" font-size="41" fill="#f6f8fa" letter-spacing="-1.5">Seungwan Jin</text>
+<text x="29" y="146"><tspan fill="#4ce19d">❯</tspan><tspan x="52">tree</tspan><tspan x="103" fill="#8abbfa">research/</tspan></text>
 </g>"""]
-    for i, field in enumerate(["personal-sensing", "longitudinal-modeling", "human-ai-interaction"]):
-        branch = "├──" if i < 2 else "└──"
-        chunks.append(f'<text x="31" y="{186+i*26}" font-size="18" fill="#7290a9">{branch}<tspan x="72" fill="#b6ceea">{field}</tspan></text>')
+    fields = ("digital-self", "personal-sensing", "longitudinal-modeling", "human-ai-interaction")
+    for i, field in enumerate(fields):
+        branch = "└──" if i == len(fields) - 1 else "├──"
+        color = "#7ee39e" if field == "digital-self" else "#b6ceea"
+        chunks.append(f'<text x="31" y="{173+i*26}" font-size="18" fill="#7290a9">{branch}<tspan x="72" fill="{color}">{field}</tspan></text>')
 
     def pixel(x, y, color, width=6.05, height=None, leaf=False):
         height = width if height is None else height

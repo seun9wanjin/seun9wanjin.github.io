@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/seun9wanjin/seun9wanjin.github.io/main/work-life/header.svg#still">
-  <img src="https://raw.githubusercontent.com/seun9wanjin/seun9wanjin.github.io/main/work-life/header.svg" alt="Seungwan Jin · Personal sensing, longitudinal modeling and human–AI interaction. A growing contribution tree and a moving pixel robot.">
+  <img src="https://raw.githubusercontent.com/seun9wanjin/seun9wanjin.github.io/main/work-life/header.svg" alt="Seungwan Jin · Digital Self, personal sensing, longitudinal modeling and human–AI interaction. A growing contribution tree and a moving pixel robot.">
 </picture>
 
 ## What can a sensor tell us about a person?
