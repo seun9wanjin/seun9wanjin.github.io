@@ -8,7 +8,7 @@ GREENS = ("#aff4b0", "#63df86", "#2fbd68", "#16814b")
 TOPICS = (
     ("personal-sensing", ("#afffd5", "#65e8a9", "#31bd80", "#138157")),
     ("personal-ai", ("#a6f2ff", "#59d8ff", "#2aabed", "#1476b7")),
-    ("ai-for-research", ("#e4d3ff", "#c2a3ff", "#9b75ef", "#7251bd")),
+    ("ai-for-science", ("#e4d3ff", "#c2a3ff", "#9b75ef", "#7251bd")),
     ("web-and-tools", ("#dce5f1", "#afc0d4", "#879ab3", "#627590")),
 )
 GROW_SECONDS = 3

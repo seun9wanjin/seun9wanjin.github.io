@@ -133,7 +133,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 </g>
 <text x="31" y="173" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#65e8a9">personal-sensing</tspan></text>
 <text x="31" y="199" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#59d8ff">personal-ai</tspan></text>
-<text x="31" y="225" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#c2a3ff">ai-for-research</tspan></text>
+<text x="31" y="225" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#c2a3ff">ai-for-science</tspan></text>
 <text x="31" y="251" font-size="18" fill="#7290a9">└──<tspan x="72" fill="#afc0d4">web-and-tools</tspan></text>
 <g transform="translate(463 136) scale(.765) translate(-654 -154)">
 <g transform="translate(654 229.75) scale(1.0301 0.9850)">
