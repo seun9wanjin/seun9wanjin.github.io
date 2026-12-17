@@ -42,9 +42,16 @@ def growth_css():
 BANNER_CSS = """
 text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 /* Eight drawings per stride. The first one is also the still illustration. */
+.sprint {--cycle:.48s; --lift:-2.1px}
 .run {--cycle:.72s; --lift:-1.6px}
 .walk {--cycle:1.28s; --lift:-.8px}
 .stand {--cycle:5.6s; --lift:-.5px}
+.rest {--cycle:7.2s; --lift:-.4px}
+@keyframes dash {
+  0% {transform:translateX(1px);opacity:0}
+  25%,60% {opacity:1}
+  100% {transform:translateX(-5px);opacity:0}
+}
 @keyframes flipbook {0% {opacity:1} 12.5%,100% {opacity:0}}
 @keyframes stride {
   0%,100% {transform:translateY(var(--lift))}
@@ -82,6 +89,11 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
   .f6 {animation-delay:calc(var(--cycle) * -0.25)}
   .f7 {animation-delay:calc(var(--cycle) * -0.125)}
   .stride {animation:stride calc(var(--cycle) / 2) ease-in-out infinite}
+  .sprint .scarf {transform-origin:-6px 21px; animation:scarf .24s ease-in-out -.04s infinite}
+  .sprint .shadow {animation:shade .24s ease-in-out infinite}
+  .streaks path {animation:dash .48s linear infinite}
+  .streaks path:nth-child(2) {animation-delay:-.24s}
+  .streaks path:nth-child(3) {animation-delay:-.12s}
   .run .scarf {transform-origin:-6px 21px; animation:scarf .36s ease-in-out -.08s infinite}
   .walk .scarf {transform-origin:-6px 21px; animation:scarf .64s ease-in-out -.12s infinite}
   .eyes {transform-origin:0 15px; animation:blink 4.3s linear infinite}
@@ -151,9 +163,13 @@ colors={
 }
 
 
+POSES = ("rest", "stand", "walk", "run", "sprint")
+
+
 def robot(pose, eyes="round", trail=None):
-    """Animate one of three presets. Walking and running use opposing limbs."""
-    pace = ("stand", "walk", "run").index(pose)
+    """Movement, sleep and active energy have independent visual channels."""
+    pace = POSES.index(pose) - 1
+    resting = pose == "rest"
     parts=[]
     pitch=4.45
     def box(x,y,w,h,c):
@@ -179,27 +195,41 @@ def robot(pose, eyes="round", trail=None):
         parts.append(f'<g class="frame f{i}" opacity="{int(i == 0)}">')
 
     start("shadow")
-    box(-13,37,25,1,'#192b3a')
-    box(-10,36,20,1,'#1e3546')
-    box(-8,37,15,1,'#233c4d')
+    span = 20 if resting else 14
+    box(-span,37,span*2,1,'#263c53')
+    box(2-span,36,span*2-4,1,'#39566f')
+    box(4-span,37,span*2-8,1,'#466684')
     end()
     if trail:
         # A segmented ellipse under the feet and a matching wake of pixels.
         # The preset controls both, independent of the stride.
         level = ("low", "mid", "high").index(trail)
-        color = ("#69cce1", "#49e7d8", "#7effb5")[level]
+        color = ("#86dafe", "#49e7d8", "#7effb5")[level]
+        # Distribute the segments along the visible front arc. No coloured
+        # pixels are drawn when the optional activity preset is absent.
+        if resting:
+            parts.append('<g transform="scale(1.24 1)">')
         start("activity-ring")
-        for i in range(3):
-            segment = ("M-14 37a14 2.15 0 0 1 20.8 -1.88",
-                       "M7.7 35.2a14 2.15 0 0 1 0 3.6",
-                       "M6.8 38.88a14 2.15 0 0 1 -20.8 -1.78")[i]
-            shade = color if i <= level else "#30445e"
-            parts.append(f'<path d="{segment}" fill="none" stroke="{shade}" stroke-width=".54"/>')
+        segments = ("M-1 34 C-21.6 34 -23.2 39 -8.5 40",
+                    "M-6.6 40.18 Q0 40.75 6.6 40.18",
+                    "M8.5 40 C23.2 39 21.6 34 1 34")
+        for i, segment in enumerate(segments):
+            shade = color if i <= level else "#435870"
+            parts.append(f'<path d="{segment}" fill="none" stroke="{shade}" stroke-linecap="round" stroke-width="1.08"/>')
         end()
+        if resting:
+            end()
         start("trail")
-        for x,y,size in [(-15,33,1.2),(-18,30,.95),(-21,33,.8),
-                         (-21,27,1.25),(-25,30,.75),(-17,26,.72)][:(1,3,6)[level]]:
+        pixels = ([(18,18,1.6),(20,15,1.3),(22,19,1.1),(23,12,1.5),(25,16,1),(19,11,1)]
+                  if resting else [(-15,31,1.6),(-18.5,28,1.3),(-21,32,1.1),
+                                   (-22,25,1.5),(-25,29,1),(-17,24,1)])
+        for x,y,size in pixels[:(1,3,6)[level]]:
             parts.append(f'<path fill="{color}" d="M{x} {y}h{size}v{size}h-{size}z"/>')
+        end()
+    if pose == "sprint":
+        start("streaks")
+        for x, y, width in [(-18,10,5),(-21,14,7),(-17,17,5)]:
+            parts.append(f'<path fill="#ffc367" d="M{x} {y}h{width}v.7h-{width}z"/>')
         end()
 
     # Knee and ankle positions stay in ground coordinates so the planted
@@ -214,7 +244,16 @@ def robot(pose, eyes="round", trail=None):
         (-9,26,-10,29), (-8,27,-8,30), (-5,28,-3,30), (-2,28,1,27),
     ]
 
-    if pace==1:
+    if pose == "sprint":
+        legs = [
+            (-6,31,-11,29), (-4,31,-9,27), (1,31,-4,29), (5,29,2,32),
+            (7,28,9,31), (6,30,6,34), (2,32,0,34), (-4,31,-6,34),
+        ]
+        arms = [
+            (0,28,5,24), (-1,28,4,25), (-4,28,0,28), (-7,27,-5,30),
+            (-10,25,-11,28), (-9,26,-9,30), (-5,28,-3,30), (-2,28,1,27),
+        ]
+    elif pace==1:
         legs = [
             (-3,31,-6,34), (-1,31,-4,33), (2,31,-1,32), (3,31,2,33),
             (4,31,5,34), (3,31,3,34), (1,31,0,34), (-1,31,-3,34),
@@ -241,17 +280,24 @@ def robot(pose, eyes="round", trail=None):
             path=''.join(f'M{x} {y}h1v1h-1z' for (x,y),tone in grid.items() if tone==c)
             parts.append(f'<path fill="{colors[c]}" d="{path}"/>')
 
-    if not pace:
+    if resting:
+        # Reclined torso, one bent knee and one outstretched leg.
+        limb((9,32), (13,26), (16,32), False)
+        sprite(14,30, ".fu...\nflmm..\nfsmmms\n.uffff")
+        limb((9,33), (14,34), (19,34), True)
+        sprite(18,30, "..ff.\n.flws\n.flms\n.flms\nfflms\n.fttf")
+        sprite(-20,32,"..ooooooooooooo\n.ollllllllllllllo\nosmmmmmmmmmmmmmmso\n.sssssssssssssss")
+    elif not pace:
         for x in (-6,1):
             sprite(x,30,".dosd.\n.dmsd.\n.dood.\ndflifd\ndillms\nfttttf")
 
-    for i in range(8 if pace else 0):
+    for i in range(8 if pace > 0 else 0):
         frame(i)
         for near in (False,True):
             phase=i if near else (i+4)%8
             k,h,x,y=legs[phase]
             limb((-1 if near else 1,28), (k,h),(x,y),near)
-            if pace==2 and phase in (0,1,2):
+            if pace>=2 and phase in (0,1,2):
                 sprite(x-3,y-2,".ftt.\nflils\nflmmd\n.fts.\n..fd.")
             else:
                 sprite(x-2,y-2,".ff...\nflwll.\nflmmls\n.ftttf" if near else
@@ -259,6 +305,11 @@ def robot(pose, eyes="round", trail=None):
         end()
 
     def arms_layer(near):
+        if resting:
+            if near:
+                limb((1,31), (5,33), (9,30), True)
+                sprite(7,28, ".ctt.\ndwiil\ndillm\ndllms\n.dsd.")
+            return
         if not pace:
             if near:
                 sprite(-9,23,".....dood\n....dliio\n...dilmso\n..dmsosd\n.dcttfd\ndiwilmd\ndillmsd\n.dmssd")
@@ -275,8 +326,12 @@ def robot(pose, eyes="round", trail=None):
             end()
 
     start("stride")
+    if pose == "sprint":
+        parts.append('<g transform="rotate(11 0 28)">')
     arms_layer(False)
     # Vest, utility pack and scarf
+    if resting:
+        parts.append('<g transform="translate(6 29) rotate(-68) translate(0 -25)">')
     sprite(-9,20,"""
 ..ddddddddddd
 .dfccffollllso
@@ -290,7 +345,9 @@ dffdooilldttdlmo
 ....dddooooodd
 """)
     start("scarf")
-    if pace==2:
+    if pose == "sprint":
+        sprite(-19,19,"..yyyaaaaaaaaaaa\n.yyaaaxxxxyyaaaxx\n.aaxx....xxaaxxxr\n.xr.......rrr")
+    elif pace==2:
         sprite(-16,19,"""
 ...aaaxxx
 .yyaaayyaaaxx
@@ -321,8 +378,12 @@ dffdooilldttdlmo
 ..xxaaaaaaxxx
 ...rrrrrrr
 """)
+    if resting:
+        end()
     arms_layer(True)
     # Ear pads, pearl shell and inset display
+    if resting:
+        parts.append('<g transform="translate(-7 25) rotate(-17) translate(0 -14)">')
     sprite(-13,7,"""
 .....sssssssssssssssss
 ...sllwwwwwwwwwwwwwwwwls
@@ -361,14 +422,15 @@ dffdooilldttdlmo
     start("eyes " + eyes)
     for x in (-5,4):
         if eyes == "soft":
-            sprite(x-1,14,"uuuu\nbbbc\n.ft.")
+            # Lowered lids with a short outer corner, readable at phone size.
+            sprite(x-2,14,"u...u\ncbbbc\n.fff.")
         elif eyes == "wide":
-            sprite(x-1,12,".bb.\nbwwc\nbwbc\nbbcc\nccct\n.tt.")
+            sprite(x-2,12,".bbb.\nbbwwb\nbwwwb\nbcwbc\ncbccc\n.ttt.")
         else:
             box(x-1,13,4,5,'u')
             box(x,13,2,5,'c');box(x,13,2,3,'b');box(x,13,1,1,'w')
     end()
-    box(-7,17,2,.78,'r');box(6,17,2,.78,'r')
+    box(-8,17,2,.78,'r');box(6,17,2,.78,'r')
     box(-1,17,1,1,'b');box(2,17,1,1,'b');box(0,18,2,1,'c')
     end()
     # A sprout to echo the work tree.
@@ -389,15 +451,17 @@ dffdooilldttdlmo
 """)
     else:
         box(0,2,1,2,'g')
-    if pace==2:
+    if pace>=2:
         sprite(-1,-2,"""
 .ya
 yaax
 .ax
 """)
+    if resting or pose == "sprint":
+        end()
     end()
     # Star, ring and diamond.
-    group(16, 6, .78, "star")
+    group(9 if resting else 21 if pose == "sprint" else 16, 9 if resting else 6, .78, "star")
     sprite(0,0,"""
 ...y
 ...y
@@ -490,7 +554,7 @@ def render(count: int, style=None, shares=None) -> str:
     if not isinstance(count, int) or count < 0:
         raise ValueError("Expected a nonnegative contribution count")
     if style is not None:
-        choices = {"pose": ("stand", "walk", "run"), "eyes": ("soft", "round", "wide"),
+        choices = {"pose": POSES, "eyes": ("soft", "round", "wide"),
                    "trail": ("low", "mid", "high")}
         if (not isinstance(style, dict) or "pose" not in style or
                 any(k not in choices or v not in choices[k] for k, v in style.items())):

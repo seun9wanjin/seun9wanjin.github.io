@@ -5,7 +5,7 @@ import unittest
 from xml.etree.ElementTree import fromstring
 
 from work_life import preset_fields
-from work_life_banner import TOPICS, growth_css, render
+from work_life_banner import POSES, TOPICS, growth_css, render
 
 
 class Banner(unittest.TestCase):
@@ -17,8 +17,9 @@ class Banner(unittest.TestCase):
         self.assertIn("prefers-reduced-motion: no-preference", css)
 
     def test_independent_presets(self):
-        for pose, eyes, trail in product(("stand", "walk", "run"), (None, "soft", "round", "wide"),
-                                         (None, "low", "mid", "high")):
+        self.assertEqual(POSES, ("rest", "stand", "walk", "run", "sprint"))
+        for pose, eyes, trail in product(POSES, (None, "soft", "round", "wide"),
+                                       (None, "low", "mid", "high")):
             style = dict(pose=pose)
             if eyes:
                 style["eyes"] = eyes
@@ -30,10 +31,27 @@ class Banner(unittest.TestCase):
             self.assertIsNotNone(root.find(f'.//*[@class="eyes {shape}"]'))
             segments = root.findall('.//*[@class="activity-ring"]/*')
             self.assertEqual(len(segments), 3 if trail else 0)
-            self.assertEqual(sum(p.get("stroke") != "#30445e" for p in segments),
-                             [None, "low", "mid", "high"].index(trail))
+            self.assertTrue(all(float(p.get("stroke-width")) >= 1 for p in segments))
+            count = [None, "low", "mid", "high"].index(trail)
+            if trail:
+                color = {"low": "#86dafe", "mid": "#49e7d8", "high": "#7effb5"}[trail]
+                self.assertEqual([p.get("stroke") for p in segments],
+                                 [color] * count + ["#435870"] * (3 - count))
             self.assertEqual(len(root.findall('.//*[@class="trail"]/*')),
                              {None: 0, "low": 1, "mid": 3, "high": 6}[trail])
+
+    def test_strides_and_distinct_stills(self):
+        stills = set()
+        for pose in POSES:
+            root = fromstring(render(0, {"pose": pose}))
+            moving = pose in ("walk", "run", "sprint")
+            self.assertEqual(len(root.findall('.//*[@class="frame f0"]')), 3 if moving else 0)
+            self.assertEqual(root.find('.//*[@class="streaks"]') is not None, pose == "sprint")
+            body = root.find(f'.//*[@class="{pose}"]')
+            stills.add(tuple(tuple(e.attrib.items()) for e in body.iter() if e is not body))
+        self.assertEqual(len(stills), 5)
+        self.assertIn(".sprint {--cycle:.48s", render(0, {"pose":"sprint"}))
+        self.assertIn(".run {--cycle:.72s", render(0, {"pose":"run"}))
 
     def test_reject_unexpected_inputs(self):
         for style in ({}, {"pose": "other"}, {"pose": "run", "extra": 123},
