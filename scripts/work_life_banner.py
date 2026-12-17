@@ -5,6 +5,28 @@ from random import Random
 USER = "seun9wanjin"
 START_YEAR = 2026
 GREENS = ("#aff4b0", "#63df86", "#2fbd68", "#16814b")
+LOOP_SECONDS = 12
+GROWTH_STAGES = 25  # One percent of a cycle per stage, then hold the finished tree.
+
+
+def growth_css():
+    """One clock for the whole tree so later buds never linger after a reset."""
+    # Enter during the hold so a visitor sees the full tree on first paint.
+    timing = f"{LOOP_SECONDS}s {-LOOP_SECONDS * .75:g}s infinite"
+    keys, rules = [], []
+    for stage in range(GROWTH_STAGES):
+        keys.append(f"@keyframes bud{stage} {{0%,{stage}.1% {{opacity:0}} {stage+1}%,100% {{opacity:1}}}}")
+        rules.append(f"  .age{stage} {{animation:bud{stage} {timing} linear}}")
+    # The animated group has its own origin at the root. The pot stays still.
+    return "\n".join(keys) + """
+@keyframes grow {
+  0% {opacity:0;transform:scale(.56)}
+  2% {opacity:1}
+  25%,97% {opacity:1;transform:scale(1)}
+  100% {opacity:0;transform:scale(1)}
+}
+@media (prefers-reduced-motion: no-preference) {
+""" + f"  .tree {{animation:grow {timing} ease-out}}\n" + "\n".join(rules) + "\n}\n"
 
 # The SVG stays fully drawn even when an image viewer ignores CSS animation.
 BANNER_CSS = """
@@ -425,7 +447,7 @@ def render(count: int, style=None) -> str:
     chunks = [f"""<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="276" viewBox="0 0 860 276" role="img" aria-labelledby="t d">
 <title id="t">Seungwan Jin · Digital Self</title>
 <desc id="d">{count:,} GitHub contributions since {START_YEAR}. Green pixels represent the cumulative total in units of {unit}.</desc>
-<style>{BANNER_CSS}</style>
+<style>{BANNER_CSS}{growth_css()}</style>
 <rect width="860" height="276" fill="#0d1117" rx="12"/>
 <circle cx="23" cy="18" r="5.25" fill="#ff6b64"/>
 <circle cx="41" cy="18" r="5.25" fill="#f3bd4e"/>
@@ -452,14 +474,25 @@ def render(count: int, style=None) -> str:
     if style:
         chunks.append('<g transform="translate(463 136) scale(.765) translate(-654 -154)">')
     step = 7.15
-    chunks.append(f'<g transform="translate(654 229.75) scale({width_scale:.4f} {height_scale:.4f}) translate(-139 -178.75)">')
+    chunks.append(f'<g transform="translate(654 229.75) scale({width_scale:.4f} {height_scale:.4f})">')
+    chunks.append('<g class="tree"><g transform="translate(-139 -178.75)">')
+    # Group pixels into a fixed number of stages, independent of the number
+    # of contributions. Use only the total, never a day-by-day playback.
+    wood = [[] for _ in range(10)]
     for shade, points in WOOD.items():
         for x, y in points:
+            stage = min(len(wood) - 1, int((24 - y + 0.45 * abs(x - 19)) * .41))
+            wood[stage].append((x, y, shade))
+    for stage, branches in enumerate(wood):
+        chunks.append(f'<g class="age{stage}">')
+        for x, y, shade in branches:
             pixel(x * step, y * step, shade, 6.4)
+        chunks.append('</g>')
     base, extra = divmod(pixels, len(slots))
     # Distribute extra leaves across the entire crown with a stable permutation.
     order = list(range(len(slots)))
     Random(31).shuffle(order)
+    buds = [[] for _ in range(GROWTH_STAGES)]
     for i, (x, y) in enumerate(slots):
         rank = order[i] if base else i
         n = base + int(rank < extra)
@@ -470,9 +503,20 @@ def render(count: int, style=None) -> str:
         rows = ceil(n / cols)
         for k in range(n):
             col, row = k % cols, k // cols
-            pixel(x*step + 6.6*col/cols, y*step + 6.6*row/rows,
-                  color, 6.05/cols, 6.05/rows, True)
-    chunks.append("</g>")
+            # Let the lower branches bud first. Within each crown preserve the
+            # existing order, growing from the branch tip out to the edges.
+            first = 10 - min(3, max(0, y // 5))
+            progress = (k * len(slots) + (rank if k == base else i)) / pixels
+            stage = first + int((GROWTH_STAGES - first) * progress)
+            buds[stage].append((x*step + 6.6*col/cols, y*step + 6.6*row/rows,
+                                color, 6.05/cols, 6.05/rows))
+    for stage, leaves in enumerate(buds):
+        if leaves:
+            chunks.append(f'<g class="age{stage}">')
+            for leaf in leaves:
+                pixel(*leaf, leaf=True)
+            chunks.append('</g>')
+    chunks.append("</g></g></g>")
     for row, color in enumerate(("#a5b8c7", "#526a7d", "#354a5e")):
         for x in range(12 + row, 27 - row):
             pixel(515+x*step, 51+(25+row)*step, color)
