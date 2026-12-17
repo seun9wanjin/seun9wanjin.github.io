@@ -7,13 +7,15 @@ START_YEAR = 2026
 GREENS = ("#aff4b0", "#63df86", "#2fbd68", "#16814b")
 TOPICS = (
     ("personal-sensing", ("#afffd5", "#65e8a9", "#31bd80", "#138157")),
-    ("personal-ai", ("#a6f2ff", "#59d8ff", "#2aabed", "#1476b7")),
-    ("ai-for-science", ("#e4d3ff", "#c2a3ff", "#9b75ef", "#7251bd")),
+    ("user-representation", ("#a6f2ff", "#59d8ff", "#2aabed", "#1476b7")),
+    ("longitudinal-personalization", ("#fff3ae", "#ffda64", "#eeb438", "#bd8323")),
+    ("AI4Science", ("#e4d3ff", "#c2a3ff", "#9b75ef", "#7251bd")),
     ("web-and-tools", ("#dce5f1", "#afc0d4", "#879ab3", "#627590")),
 )
 GROW_SECONDS = 3
 HOLD_SECONDS = 3
 GROWTH_STAGES = 25
+TREE_X = 483
 
 
 def growth_css():
@@ -471,14 +473,14 @@ def tint(buds, shares):
     """Allocate every leaf once using only coarsely rounded aggregate shares."""
     if (not isinstance(shares, (list, tuple)) or len(shares) != len(TOPICS)
             or any(type(n) is not int or n < 0 or n % 5 for n in shares) or sum(shares) != 100):
-        raise ValueError("Expected four nonnegative shares in steps of five")
+        raise ValueError("Expected five nonnegative shares in steps of five")
     leaves = sorted((leaf for stage in buds for leaf in stage), key=branch_order)
     units = [divmod(len(leaves)*s, 100) for s in shares]
     counts = [n for n, _ in units]
     priority = sorted(range(len(TOPICS)), key=lambda i: -units[i][1])
     for i in priority[:len(leaves)-sum(counts)]:
         counts[i] += 1
-    palettes = (TOPICS[i][1] for i in (3,0,1,2) for _ in range(counts[i]))
+    palettes = (TOPICS[i][1] for i in (4, 0, 2, 1, 3) for _ in range(counts[i]))
     for leaf, palette in zip(leaves, palettes):
         leaf[2] = palette[GREENS.index(leaf[2])]
 
@@ -519,7 +521,7 @@ def render(count: int, style=None, shares=None) -> str:
 </g>"""]
     for i, (field, palette) in enumerate(TOPICS):
         branch = "└──" if i == len(TOPICS) - 1 else "├──"
-        chunks.append(f'<text x="31" y="{173+i*26}" font-size="18" fill="#7290a9">{branch}<tspan x="72" fill="{palette[1]}">{field}</tspan></text>')
+        chunks.append(f'<text x="31" y="{166+i*21.5:g}" font-size="17" fill="#7290a9">{branch}<tspan x="67" fill="{palette[1]}">{field}</tspan></text>')
 
     def pixel(x, y, color, width=6.05, height=None, leaf=False):
         height = width if height is None else height
@@ -527,7 +529,7 @@ def render(count: int, style=None, shares=None) -> str:
         chunks.append(f'<rect{tag} x="{x:.2f}" y="{y:.2f}" width="{width:.2f}" height="{height:.2f}" rx="{min(width,height)*0.18:.2f}" fill="{color}"/>')
 
     if style:
-        chunks.append('<g transform="translate(463 136) scale(.765) translate(-654 -154)">')
+        chunks.append(f'<g transform="translate({TREE_X} 136) scale(.765) translate(-654 -154)">')
     step = 7.15
     chunks.append(f'<g transform="translate(654 229.75) scale({width_scale:.4f} {height_scale:.4f})">')
     chunks.append('<g class="tree"><g transform="translate(-139 -178.75)">')
@@ -582,7 +584,7 @@ def render(count: int, style=None, shares=None) -> str:
     if style:
         chunks.append("</g>")
         chunks.append(robot(**style))
-        for x, label, color in [(463, "work", "#7ee39e"), (725, "life", "#8adbec")]:
+        for x, label, color in [(TREE_X, "work", "#7ee39e"), (725, "life", "#8adbec")]:
             chunks.append(f'<text x="{x}" y="257" text-anchor="middle" font-size="15" fill="{color}">{label}</text>')
     chunks.append("</svg>\n")
     return "\n".join(chunks)

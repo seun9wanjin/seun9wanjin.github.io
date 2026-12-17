@@ -44,9 +44,13 @@ class Banner(unittest.TestCase):
             json.loads('{"pose":"walk","pose":"run"}', object_pairs_hook=preset_fields)
 
     def test_rounded_topic_shares_preserve_leaf_total_and_timing(self):
+        self.assertEqual([name for name, _ in TOPICS], [
+            "personal-sensing", "user-representation", "longitudinal-personalization",
+            "AI4Science", "web-and-tools"])
+        shares = (10, 10, 40, 15, 25)
         for total in (0, 1, 99, 224, 900, 5000):
             plain = fromstring(render(total, {"pose":"run"}))
-            colored = fromstring(render(total, {"pose":"run"}, [55,5,20,20]))
+            colored = fromstring(render(total, {"pose":"run"}, shares))
             def positions(root):
                 return [(g.get("class"), rect.get("x"), rect.get("y"))
                         for g in root.iter() for rect in g if rect.get("class") == "leaf"]
@@ -54,13 +58,14 @@ class Banner(unittest.TestCase):
             leaves = colored.findall('.//*[@class="leaf"]')
             colors = [sum(leaf.get("fill") in shades for leaf in leaves) for _, shades in TOPICS]
             self.assertEqual(sum(colors), len(leaves))
-            for count, share in zip(colors, (55,5,20,20)):
+            for count, share in zip(colors, shares):
                 self.assertLess(abs(count - len(leaves) * share / 100), 1)
             for name, palette in TOPICS:
                 self.assertTrue(any(x.text == name and x.get("fill") == palette[1] for x in colored.iter()))
 
     def test_no_unrounded_or_arbitrary_topic_data(self):
-        for shares in ([100, 0], [40, 30, 20, 9], [50, 49, 1, 0], [100, -5, 0, 5],
-                       [100, False, 0, 0], [20, 40, 40, 'name'], {"project": "alpha"}):
+        for shares in ([100, 0], [55, 5, 15, 25], [40, 30, 20, 9, 0], [50, 49, 1, 0, 0],
+                       [100, -5, 0, 5, 0], [100, False, 0, 0, 0], [20, 40, 40, 'name', 0],
+                       {"project": "alpha"}):
             with self.assertRaises(ValueError):
                 render(8, {"pose": "walk"}, shares)
