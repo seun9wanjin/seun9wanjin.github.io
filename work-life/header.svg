@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="276" viewBox="0 0 860 276" role="img" aria-labelledby="t d">
 <title id="t">Seungwan Jin · Research</title>
-<desc id="d">201 GitHub contributions since 2026. Green pixels represent the cumulative total in units of 1.</desc>
+<desc id="d">202 GitHub contributions since 2026. Green pixels represent the cumulative total in units of 1.</desc>
 <style>
 text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 @keyframes stride {0%,100% {transform:translateY(0)} 50% {transform:translateY(-0.55px)}}
@@ -23,7 +23,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <circle cx="41" cy="18" r="5.25" fill="#f3bd4e"/>
 <circle cx="59" cy="18" r="5.25" fill="#45c559"/>
 <text x="430" y="23" font-size="13" fill="#9ba9b9" text-anchor="middle">seun9wanjin ~ zsh</text>
-<text x="836" y="23" font-size="13" fill="#71df9a" text-anchor="end">201 contributions</text>
+<text x="836" y="23" font-size="13" fill="#71df9a" text-anchor="end">202 contributions</text>
 <path stroke="#27303b" d="M0 36.5h860"/>
 <g font-size="17" fill="#d3deea">
 <text x="29" y="73"><tspan fill="#4ce19d">❯</tspan><tspan x="52">whoami</tspan></text>
@@ -34,7 +34,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <text x="31" y="212" font-size="18" fill="#7290a9">├──<tspan x="72" fill="#b6ceea">longitudinal-modeling</tspan></text>
 <text x="31" y="238" font-size="18" fill="#7290a9">└──<tspan x="72" fill="#b6ceea">human-ai-interaction</tspan></text>
 <g transform="translate(463 136) scale(.765) translate(-654 -154)">
-<g transform="translate(654 229.75) scale(1.0033 0.9850) translate(-139 -178.75)">
+<g transform="translate(654 229.75) scale(1.0044 0.9850) translate(-139 -178.75)">
 <rect x="121.55" y="171.60" width="6.40" height="6.40" rx="1.15" fill="#bd9062"/>
 <rect x="128.70" y="164.45" width="6.40" height="6.40" rx="1.15" fill="#bd9062"/>
 <rect x="135.85" y="157.30" width="6.40" height="6.40" rx="1.15" fill="#bd9062"/>
@@ -366,6 +366,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <rect class="leaf" x="150.15" y="0.00" width="6.05" height="6.05" rx="1.09" fill="#63df86"/>
 <rect class="leaf" x="193.05" y="7.15" width="6.05" height="6.05" rx="1.09" fill="#63df86"/>
 <rect class="leaf" x="207.35" y="21.45" width="6.05" height="6.05" rx="1.09" fill="#2fbd68"/>
+<rect class="leaf" x="57.20" y="35.75" width="6.05" height="6.05" rx="1.09" fill="#63df86"/>
 </g>
 <rect x="600.80" y="229.75" width="6.05" height="6.05" rx="1.09" fill="#a5b8c7"/>
 <rect x="607.95" y="229.75" width="6.05" height="6.05" rx="1.09" fill="#a5b8c7"/>
