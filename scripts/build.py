@@ -73,6 +73,10 @@ companion_publications = '\n'.join(publication(p) for p in companion_pubs)
 books_reports = '\n'.join(f'<li><h3>{link(b["links"]["report"], e(b["title"]))}</h3><p>{e(b["publisher"])}, {b["year"]}.</p><p class="book-credit">{e(b["type"])} (in {e(b["language"])}). {e(b["user_role"])}.</p></li>' for b in data.get('books_reports', []))
 grants = '\n'.join(f'<li><h3>{e(g["program"])}</h3><p class="grant-title">{e(g["title"])}</p><p><strong>{e(g["role"])}</strong> · {e(g["funder"])}</p><p class="grant-details">{e(g["dates"])} · {e(g["funding"])}</p></li>' for g in data['grants'])
 # Preserve the source order for venues with the same latest service year.
+organizers = '\n'.join(
+    '<li>' + link(v['url'], venue_label(v['venue'], f"({v['year']})")) + ' — <span class="service-role">' + e(v['role']) + '</span></li>'
+    for v in sorted(data['service']['organizing'], key=lambda v: -v['year'])
+)
 reviewers = sorted(data['service']['reviewer'], key=lambda v: max(map(int, re.findall(r'\d{4}', v['years']))), reverse=True)
 reviewer_groups = []
 for category, label in [('ai', 'Artificial Intelligence (AI)'), ('hci', 'Human-Computer Interaction (HCI)')]:
@@ -130,12 +134,13 @@ html = '''<!doctype html>
   <p>I am a postdoctoral researcher and Jang Young Sil Fellow (Excellence Track) at <a href="https://www.kaist.ac.kr/en/">KAIST</a>, working with <a href="https://ic.kaist.ac.kr/">Uichin Lee</a> in the <a href="https://ic.kaist.ac.kr/">Interactive Computing Lab</a>.</p>
   <p>My goal is to advance human–computer interaction and build <strong>human-centered AI that understands people and that people can understand</strong>. I combine multimodal learning, models of human behavior, and human-centered evaluation to study AI across mental health, everyday behavior, and online social interaction.</p>
   <p>My current research focuses on two complementary directions.</p>
-  <p><strong>(1) Longitudinal personalization.</strong> I develop AI agents that learn from longitudinal behavioral data, maintain and revise personal memory, and adapt to changes in individuals over time. My recent work explores dynamic context modeling and agent harness optimization for personalized health monitoring.</p>
+  <p><strong>(1) Longitudinal personalization.</strong> I develop AI agents that learn from longitudinal behavioral data, maintain and revise personal memory, and adapt to changes in individuals over time. My recent work explores dynamic context modeling, multi-agent clinical reasoning, and agent harness optimization for personalized health monitoring.</p>
   <p><strong>(2) User simulation and agent evaluation.</strong> I develop user digital twins grounded in real-world behavioral and sensing data to evaluate and train AI agents. I am particularly interested in simulation fidelity, long-term agent behavior, and the safety of personalized interactions.</p>
   <p>I received my Ph.D. in Artificial Intelligence from Hanyang University, advised by <a href="https://hcc.hanyang.ac.kr/">Kyungsik Han</a>. From August 2019 to February 2020, I was a visiting scholar in the <a href="https://pike.psu.edu/">PIKE Lab</a> at Pennsylvania State University, working with <a href="https://pike.psu.edu/dongwon/">Dongwon Lee</a>.</p>
 </section>
 
 <section class="news" aria-labelledby="news-heading"><h2 id="news-heading">Recent News</h2><ul>
+  <li><time datetime="2026-12">Dec 2026</time><p>Our paper ''' + link(by_id['choral']['links']['paper'], 'CHORAL') + ''' on multi-agent clinical reasoning was accepted to ''' + venue_label('CHI', 2027) + '''.</p></li>
   <li><time datetime="2026-12">Dec 2026</time><p>My <strong>Jang Young Sil Fellowship (Excellence Track)</strong> was renewed for a second year through 2027.</p></li>
   <li><time datetime="2026-12">Dec 2026</time><p>I presented ''' + link(by_id['dycon']['links']['paper'], 'DyCon') + ''', our work on longitudinal mental health monitoring, at <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/151758">''' + venue_label('NeurIPS', 2026) + '''</a> in Sydney, Australia.</p></li>
   <li><time datetime="2026-10">Oct 2026</time><p><a href="https://ic.kaist.ac.kr/publications/papers/yoo2026sonju.pdf">Sonju</a> received the <a class="news-award" href="https://www.ubicomp.org/ubicomp-iswc-2026/awards-all/">People’s Choice Student Challenge Award</a> at ''' + venue_label('UbiComp/ISWC', 2026) + '''.</p></li>
@@ -167,6 +172,8 @@ html = '''<!doctype html>
 </section>
 
 <section id="service" class="section service" aria-labelledby="service-heading"><h2 id="service-heading">Academic Services</h2>
+  <div class="service-group"><h3 class="service-group-title">Organizing Committee</h3>
+  <ul class="service-list">''' + organizers + '''</ul></div>
   ''' + reviewer_groups + '''
   <div class="service-group"><h3 class="service-group-title">Student Volunteer</h3>
   <ul class="service-list">''' + volunteers + '''</ul></div>

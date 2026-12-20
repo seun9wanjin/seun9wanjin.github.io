@@ -34,6 +34,30 @@
   },
   "publications": [
     {
+      "id": "choral",
+      "title": "CHORAL: A Multi-Agent Scaffold for Longitudinal Prognostic Reasoning from Patient-Generated Health Data",
+      "authors": [
+        "Youngji Koh",
+        "Esther Kang",
+        "Gyuna Kim",
+        "Seungwan Jin",
+        "Hyunsoo Lee",
+        "Kyungsik Han",
+        "Uichin Lee"
+      ],
+      "year": 2027,
+      "venue": "CHI",
+      "type": "conference",
+      "status": "accepted",
+      "role": "coauthor",
+      "selected": true,
+      "area": "Mental health & well-being",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.32044"
+      },
+      "summary": "Helps clinicians review evidence and alternative interpretations when assessing how a patient’s condition may change between visits."
+    },
+    {
       "id": "dycon",
       "title": "Dynamic Context Modeling for Longitudinal Mental Health Monitoring under Distribution Shift",
       "authors": [
@@ -156,7 +180,7 @@
       "title": "PADO: Personality-induced multi-Agents for Detecting OCEAN in human-generated texts",
       "authors": [
         "Haein Yeo",
-        "Taehyeong Noh",
+        "Taehyung Noh",
         "Seungwan Jin",
         "Kyungsik Han"
       ],
@@ -502,6 +526,14 @@
     }
   ],
   "service": {
+    "organizing": [
+      {
+        "venue": "UbiComp/ISWC",
+        "year": 2027,
+        "role": "Registration Co-Chair",
+        "url": "https://www.ubicomp.org/ubicomp-iswc-2027/organizing-committee-2/"
+      }
+    ],
     "reviewer": [
       {
         "venue": "CHI",
