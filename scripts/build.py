@@ -29,7 +29,8 @@ def venue_label(abbreviation, year, *, journal=False, title=None, track=None):
     full_name = title or data['venues'][abbreviation]
     name = e(full_name) if journal else f'<abbr title="{e(full_name, quote=True)}">{e(abbreviation)}</abbr>'
     track_label = f' <span class="venue-track">({e(track)})</span>' if track else ''
-    return f'<span class="venue-year">{name} {e(str(year))}{track_label}</span>'
+    year_label = f' {e(str(year))}' if year is not None else ''
+    return f'<span class="venue-year">{name}{year_label}{track_label}</span>'
 
 def publication(p):
     authors = []
@@ -57,17 +58,25 @@ def publication(p):
     elif note == 'Oral presentation':
         note_class += ' oral'
     conference = p.get('conference')
-    venue = venue_label(conference or p['venue'], p['year'], journal=p['type'] == 'journal' and not conference, track=p.get('track'))
+    journal = p['type'] == 'journal' and not conference
+    venue = venue_label(conference or p['venue'], p['year'], journal=journal, track=p.get('track'))
+    venue_class = 'pub-venue journal' if journal else 'pub-venue'
     note_html = f'<span class="{note_class}">{e(note)}</span>' if note else ''
     accepted = ' <span class="status">To appear</span>' if p['status'] == 'accepted' else ''
+    details = ''
+    if links or note_html:
+        details = f'\n      <div class="pub-bottom"><div class="pub-links">{" ".join(links)}</div>{note_html}</div>'
     return f'''<li class="publication" id="paper-{p['id']}">
       <h3>{e(p['title'])}</h3><p class="authors">{', '.join(authors)}</p>
-      <p class="pub-venue">{venue}{accepted}</p>
-      <div class="pub-bottom"><div class="pub-links">{' '.join(links)}</div>{note_html}</div>
+      <p class="{venue_class}">{venue}{accepted}</p>{details}
     </li>'''
 
-main_pubs = sorted((p for p in pubs if p['type'] in ['conference', 'journal']), key=lambda p: -p['year'])
-companion_pubs = sorted((p for p in pubs if p['type'] in ['companion', 'workshop']), key=lambda p: -p['year'])
+# Sort accepted papers by acceptance year until the publisher assigns a publication year.
+def publication_sort_year(p):
+    return p['year'] or int(p['accepted_on'][:4])
+
+main_pubs = sorted((p for p in pubs if p['type'] in ['conference', 'journal']), key=publication_sort_year, reverse=True)
+companion_pubs = sorted((p for p in pubs if p['type'] in ['companion', 'workshop']), key=publication_sort_year, reverse=True)
 publications = '\n'.join(publication(p) for p in main_pubs)
 companion_publications = '\n'.join(publication(p) for p in companion_pubs)
 books_reports = '\n'.join(f'<li><h3>{link(b["links"]["report"], e(b["title"]))}</h3><p>{e(b["publisher"])}, {b["year"]}.</p><p class="book-credit">{e(b["type"])} (in {e(b["language"])}). {e(b["user_role"])}.</p></li>' for b in data.get('books_reports', []))
@@ -140,6 +149,7 @@ html = '''<!doctype html>
 </section>
 
 <section class="news" aria-labelledby="news-heading"><h2 id="news-heading">Recent News</h2><ul>
+  <li><time datetime="2026-12-21">Dec 2026</time><p>''' + venue_label('IPM', None, journal=True) + ''' accepted our paper <a href="#paper-jarvis">JARVIS</a> on refining AI-generated news images for politically diverse audiences.</p></li>
   <li><time datetime="2026-12">Dec 2026</time><p>Our paper ''' + link(by_id['choral']['links']['paper'], 'CHORAL') + ''' on multi-agent clinical reasoning was accepted to ''' + venue_label('CHI', 2027) + '''.</p></li>
   <li><time datetime="2026-12">Dec 2026</time><p>My <strong>Jang Young Sil Fellowship (Excellence Track)</strong> was renewed for a second year through 2027.</p></li>
   <li><time datetime="2026-12">Dec 2026</time><p>I presented ''' + link(by_id['dycon']['links']['paper'], 'DyCon') + ''', our work on longitudinal mental health monitoring, at <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/151758">''' + venue_label('NeurIPS', 2026) + '''</a> in Sydney, Australia.</p></li>

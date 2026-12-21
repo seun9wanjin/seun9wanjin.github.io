@@ -19,6 +19,7 @@
     "CIKM": "ACM International Conference on Information and Knowledge Management",
     "COLING": "International Conference on Computational Linguistics",
     "IJCV": "International Journal of Computer Vision",
+    "IPM": "Information Processing & Management",
     "EMNLP": "Conference on Empirical Methods in Natural Language Processing",
     "ECCV": "European Conference on Computer Vision",
     "ACL Findings": "Findings of the Association for Computational Linguistics",
@@ -56,6 +57,26 @@
         "paper": "https://arxiv.org/abs/2611.32044"
       },
       "summary": "Helps clinicians review evidence and alternative interpretations when assessing how a patient’s condition may change between visits."
+    },
+    {
+      "id": "jarvis",
+      "title": "JARVIS: Agent-Based Iterative Refinement for Cross-Partisan Acceptability of AI-Generated News Images",
+      "authors": [
+        "Sohyun Park",
+        "Beejin Son",
+        "Seungwan Jin",
+        "Kyungsik Han"
+      ],
+      "year": null,
+      "accepted_on": "2026-12-21",
+      "venue": "IPM",
+      "type": "journal",
+      "status": "accepted",
+      "role": "coauthor",
+      "selected": false,
+      "area": "Multimodal & interpretable AI",
+      "links": {},
+      "summary": "Uses feedback from agents representing journalists and readers with different political views to refine AI-generated news images."
     },
     {
       "id": "dycon",
