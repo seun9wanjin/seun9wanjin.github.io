@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="276" viewBox="0 0 860 276" role="img" aria-labelledby="t d">
 <title id="t">Seungwan Jin · Digital Self</title>
-<desc id="d">251 GitHub contributions since 2026. Each leaf represents up to 1. Colors estimate the project mix from commit activity.</desc>
+<desc id="d">252 GitHub contributions since 2026. Each leaf represents up to 1. Colors estimate the project mix from commit activity.</desc>
 <style>
 text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 /* Eight drawings per stride. The first one is also the still illustration. */
@@ -136,7 +136,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <circle cx="41" cy="18" r="5.25" fill="#f3bd4e"/>
 <circle cx="59" cy="18" r="5.25" fill="#45c559"/>
 <text x="430" y="23" font-size="13" fill="#9ba9b9" text-anchor="middle">seun9wanjin ~ zsh</text>
-<text x="836" y="23" font-size="13" fill="#71df9a" text-anchor="end">251 contributions</text>
+<text x="836" y="23" font-size="13" fill="#71df9a" text-anchor="end">252 contributions</text>
 <path stroke="#27303b" d="M0 36.5h860"/>
 <g font-size="17" fill="#d3deea">
 <text x="29" y="69"><tspan fill="#4ce19d">❯</tspan><tspan x="52">whoami</tspan></text>
@@ -149,7 +149,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <text x="31" y="230.5" font-size="17" fill="#7290a9">├──<tspan x="67" fill="#c2a3ff">ai-for-science</tspan></text>
 <text x="31" y="252" font-size="17" fill="#7290a9">└──<tspan x="67" fill="#ff987c">web-and-tools</tspan></text>
 <g transform="translate(483 136) scale(.765) translate(-654 -154)">
-<g transform="translate(654 229.75) scale(1.0554 0.9850)">
+<g transform="translate(654 229.75) scale(1.0564 0.9850)">
 <g class="tree"><g transform="translate(-139 -178.75)">
 <g class="age0">
 <rect x="121.55" y="171.60" width="6.40" height="6.40" rx="1.15" fill="#bd9062"/>
@@ -425,6 +425,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <rect class="leaf" x="221.65" y="100.10" width="6.05" height="6.05" rx="1.09" fill="#e4d3ff"/>
 <rect class="leaf" x="150.15" y="64.35" width="6.05" height="6.05" rx="1.09" fill="#138157"/>
 <rect class="leaf" x="64.35" y="42.90" width="6.05" height="6.05" rx="1.09" fill="#ffda64"/>
+<rect class="leaf" x="214.50" y="57.20" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
 <rect class="leaf" x="85.80" y="114.40" width="6.05" height="6.05" rx="1.09" fill="#ba4e41"/>
 <rect class="leaf" x="185.90" y="71.50" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
 <rect class="leaf" x="221.65" y="121.55" width="6.05" height="6.05" rx="1.09" fill="#9b75ef"/>
@@ -433,7 +434,6 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <rect class="leaf" x="185.90" y="21.45" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
 <rect class="leaf" x="157.30" y="7.15" width="6.05" height="6.05" rx="1.09" fill="#afffd5"/>
 <rect class="leaf" x="185.90" y="14.30" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
-<rect class="leaf" x="214.50" y="57.20" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
 <rect class="leaf" x="100.10" y="57.20" width="6.05" height="6.05" rx="1.09" fill="#bd8323"/>
 <rect class="leaf" x="92.95" y="35.75" width="6.05" height="6.05" rx="1.09" fill="#65e8a9"/>
 <rect class="leaf" x="64.35" y="50.05" width="6.05" height="6.05" rx="1.09" fill="#bd8323"/>
@@ -448,6 +448,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <rect class="leaf" x="35.75" y="71.50" width="6.05" height="6.05" rx="1.09" fill="#ffdac2"/>
 <rect class="leaf" x="243.10" y="107.25" width="6.05" height="6.05" rx="1.09" fill="#c2a3ff"/>
 <rect class="leaf" x="228.80" y="100.10" width="6.05" height="6.05" rx="1.09" fill="#e4d3ff"/>
+<rect class="leaf" x="214.50" y="100.10" width="6.05" height="6.05" rx="1.09" fill="#e4d3ff"/>
 </g>
 <g class="age17">
 <rect class="leaf" x="150.15" y="28.60" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
@@ -455,7 +456,6 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <rect class="leaf" x="164.45" y="0.00" width="6.05" height="6.05" rx="1.09" fill="#afffd5"/>
 <rect class="leaf" x="193.05" y="57.20" width="6.05" height="6.05" rx="1.09" fill="#65e8a9"/>
 <rect class="leaf" x="71.50" y="35.75" width="6.05" height="6.05" rx="1.09" fill="#fff3ae"/>
-<rect class="leaf" x="214.50" y="100.10" width="6.05" height="6.05" rx="1.09" fill="#e4d3ff"/>
 <rect class="leaf" x="228.80" y="42.90" width="6.05" height="6.05" rx="1.09" fill="#a6f2ff"/>
 <rect class="leaf" x="114.40" y="50.05" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
 <rect class="leaf" x="50.05" y="42.90" width="6.05" height="6.05" rx="1.09" fill="#eeb438"/>
@@ -508,7 +508,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <rect class="leaf" x="64.35" y="35.75" width="6.05" height="6.05" rx="1.09" fill="#ffda64"/>
 <rect class="leaf" x="21.45" y="100.10" width="6.05" height="6.05" rx="1.09" fill="#ba4e41"/>
 <rect class="leaf" x="143.00" y="28.60" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
-<rect class="leaf" x="71.50" y="28.60" width="6.05" height="6.05" rx="1.09" fill="#fff3ae"/>
+<rect class="leaf" x="71.50" y="28.60" width="6.05" height="6.05" rx="1.09" fill="#afffd5"/>
 <rect class="leaf" x="7.15" y="92.95" width="6.05" height="6.05" rx="1.09" fill="#ba4e41"/>
 <rect class="leaf" x="200.20" y="21.45" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
 <rect class="leaf" x="143.00" y="7.15" width="6.05" height="6.05" rx="1.09" fill="#afffd5"/>
@@ -552,11 +552,11 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <rect class="leaf" x="64.35" y="121.55" width="6.05" height="6.05" rx="1.09" fill="#ba4e41"/>
 <rect class="leaf" x="228.80" y="35.75" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
 <rect class="leaf" x="221.65" y="64.35" width="6.05" height="6.05" rx="1.09" fill="#59d8ff"/>
+<rect class="leaf" x="0.00" y="100.10" width="6.05" height="6.05" rx="1.09" fill="#ba4e41"/>
 </g>
 <g class="age23">
 <rect class="leaf" x="121.55" y="14.30" width="6.05" height="6.05" rx="1.09" fill="#138157"/>
 <rect class="leaf" x="50.05" y="28.60" width="6.05" height="6.05" rx="1.09" fill="#eeb438"/>
-<rect class="leaf" x="0.00" y="100.10" width="6.05" height="6.05" rx="1.09" fill="#ba4e41"/>
 <rect class="leaf" x="264.55" y="42.90" width="6.05" height="6.05" rx="1.09" fill="#c2a3ff"/>
 <rect class="leaf" x="143.00" y="64.35" width="6.05" height="6.05" rx="1.09" fill="#138157"/>
 <rect class="leaf" x="-7.15" y="92.95" width="6.05" height="6.05" rx="1.09" fill="#ef7057"/>
@@ -569,11 +569,11 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <rect class="leaf" x="50.05" y="114.40" width="6.05" height="6.05" rx="1.09" fill="#ff987c"/>
 <rect class="leaf" x="185.90" y="35.75" width="6.05" height="6.05" rx="1.09" fill="#65e8a9"/>
 <rect class="leaf" x="135.85" y="0.00" width="6.05" height="6.05" rx="1.09" fill="#138157"/>
+<rect class="leaf" x="207.35" y="28.60" width="6.05" height="6.05" rx="1.09" fill="#65e8a9"/>
+<rect class="leaf" x="57.20" y="71.50" width="6.05" height="6.05" rx="1.09" fill="#ff987c"/>
 </g>
 <g class="age24">
-<rect class="leaf" x="207.35" y="28.60" width="6.05" height="6.05" rx="1.09" fill="#65e8a9"/>
 <rect class="leaf" x="164.45" y="-7.15" width="6.05" height="6.05" rx="1.09" fill="#138157"/>
-<rect class="leaf" x="57.20" y="71.50" width="6.05" height="6.05" rx="1.09" fill="#ff987c"/>
 <rect class="leaf" x="71.50" y="85.80" width="6.05" height="6.05" rx="1.09" fill="#ef7057"/>
 <rect class="leaf" x="57.20" y="100.10" width="6.05" height="6.05" rx="1.09" fill="#ff987c"/>
 <rect class="leaf" x="235.95" y="71.50" width="6.05" height="6.05" rx="1.09" fill="#7251bd"/>
@@ -587,6 +587,7 @@ text {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 <rect class="leaf" x="107.25" y="35.75" width="6.05" height="6.05" rx="1.09" fill="#65e8a9"/>
 <rect class="leaf" x="257.40" y="107.25" width="6.05" height="6.05" rx="1.09" fill="#9b75ef"/>
 <rect class="leaf" x="200.20" y="28.60" width="6.05" height="6.05" rx="1.09" fill="#31bd80"/>
+<rect class="leaf" x="57.20" y="28.60" width="6.05" height="6.05" rx="1.09" fill="#bd8323"/>
 </g>
 </g></g></g>
 <rect x="600.80" y="229.75" width="6.05" height="6.05" rx="1.09" fill="#a5b8c7"/>
