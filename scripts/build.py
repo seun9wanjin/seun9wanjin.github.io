@@ -32,6 +32,13 @@ def venue_label(abbreviation, year, *, journal=False, title=None, track=None):
     year_label = f' {e(str(year))}' if year is not None else ''
     return f'<span class="venue-year">{name}{year_label}{track_label}</span>'
 
+def acceptance_news(paper_id, name, subject):
+    paper = by_id[paper_id]
+    links = paper['links']
+    url = links.get('doi') or links.get('paper') or f'#paper-{paper_id}'
+    venue = venue_label(paper['venue'], paper['year'], journal=paper['type'] == 'journal')
+    return f'Our paper {link(url, e(name))} on {e(subject)} was accepted by {venue}.'
+
 def publication(p):
     authors = []
     for idx, author in enumerate(p['authors']):
@@ -149,8 +156,8 @@ html = '''<!doctype html>
 </section>
 
 <section class="news" aria-labelledby="news-heading"><h2 id="news-heading">Recent News</h2><ul>
-  <li><time datetime="2026-12-21">Dec 2026</time><p>''' + venue_label('IPM', None, journal=True) + ''' accepted our paper <a href="#paper-jarvis">JARVIS</a> on refining AI-generated news images for politically diverse audiences.</p></li>
-  <li><time datetime="2026-12">Dec 2026</time><p>Our paper ''' + link(by_id['choral']['links']['paper'], 'CHORAL') + ''' on multi-agent clinical reasoning was accepted to ''' + venue_label('CHI', 2027) + '''.</p></li>
+  <li><time datetime="2026-12-21">Dec 2026</time><p>''' + acceptance_news('jarvis', 'JARVIS', 'refining AI-generated news images for politically diverse audiences') + '''</p></li>
+  <li><time datetime="2026-12">Dec 2026</time><p>''' + acceptance_news('choral', 'CHORAL', 'multi-agent clinical reasoning') + '''</p></li>
   <li><time datetime="2026-12">Dec 2026</time><p>My <strong>Jang Young Sil Fellowship (Excellence Track)</strong> was renewed for a second year through 2027.</p></li>
   <li><time datetime="2026-12">Dec 2026</time><p>I presented ''' + link(by_id['dycon']['links']['paper'], 'DyCon') + ''', our work on longitudinal mental health monitoring, at <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/151758">''' + venue_label('NeurIPS', 2026) + '''</a> in Sydney, Australia.</p></li>
   <li><time datetime="2026-10">Oct 2026</time><p><a href="https://ic.kaist.ac.kr/publications/papers/yoo2026sonju.pdf">Sonju</a> received the <a class="news-award" href="https://www.ubicomp.org/ubicomp-iswc-2026/awards-all/">People’s Choice Student Challenge Award</a> at ''' + venue_label('UbiComp/ISWC', 2026) + '''.</p></li>
